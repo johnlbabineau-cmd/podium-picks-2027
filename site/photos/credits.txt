@@ -1,0 +1,3 @@
+# One line for each photo that needs a credit: the driver's name, a colon, then the credit text from Wikimedia Commons.
+# Lines that start with # are ignored. Example:
+# Lando Norris: Jane Doe, CC BY-SA 4.0 <https://creativecommons.org/licenses/by-sa/4.0>, via Wikimedia Commons

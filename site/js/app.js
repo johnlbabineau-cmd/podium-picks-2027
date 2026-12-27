@@ -354,6 +354,13 @@ function how() {
 ${example ? '' : '<p><a href="?example#/standings">See an example league at the end of a season</a>, with made-up friends and the real 2026 results.</p>'}</div>`;
 }
 
+/* ---------- Photo credits ---------- */
+function credits() {
+  // Web addresses in a credit become links. Everything else stays plain text.
+  const linked = (t) => t.split(/<?(https?:\/\/[^\s<>]+)>?/).map((x, i) => (i % 2 ? `<a href="${esc(x)}" rel="noopener">${esc(x.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : esc(x))).join('');
+  main.innerHTML = `<div class="wrap page narrow"><div><h1>Photo credits</h1><p class="lede">Thank you to these photographers. Photos are cropped to fit.</p></div>${state.credits.length ? `<div class="scroll"><table class="credits"><tbody>${state.credits.map(([who, text]) => `<tr><td><b>${esc(who)}</b></td><td>${linked(text)}</td></tr>`).join('')}</tbody></table></div>` : '<p>There are no photos that need a credit yet.</p>'}</div>`;
+}
+
 /* ---------- Joining and settings ---------- */
 const OFFLINE = '<p>Sign-ups are not switched on yet. You can make picks now. They stay on this device, and you can enter them once sign-ups open.</p>';
 
@@ -394,7 +401,7 @@ const missing = () => { main.innerHTML = '<div class="wrap page narrow"><h1>That
 const loading = () => { main.innerHTML = '<p class="loading">Loading…</p>'; };
 
 /* ---------- Getting around ---------- */
-const VIEWS = { '': home, picks, pick: pickPage, standings, results, player, how, me, stop: stopPage };
+const VIEWS = { '': home, picks, pick: pickPage, standings, results, player, how, credits, me, stop: stopPage };
 let lastHash = null;
 
 function render(keepPlace) {
@@ -404,6 +411,7 @@ function render(keepPlace) {
   (VIEWS[view] || missing)(...args);
   const nav = { '': 'home', picks: 'picks', pick: 'picks', standings: 'standings', player: 'standings', results: 'results' }[view];
   document.querySelectorAll('[data-nav]').forEach((a) => (a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('#credits').hidden = !state.credits.length;
   $('#who').textContent = state.me ? state.me.name : 'Join';
   $('#notice').innerHTML = example ? '<div class="notice"><p>This is an example: made-up friends and made-up odds, scored on the real 2026 results. <a href="./">Go to the 2027 league</a></p></div>'
     : connected ? '' : '<div class="notice"><p>Try it out: sign-ups are not switched on yet, so picks stay on this device for now.</p></div>';

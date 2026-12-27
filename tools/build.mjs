@@ -3,13 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { slug, whoIs, readCredits } from './lib/photos.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const site = path.join(root, 'site');
 const out = path.join(root, '_site');
 const season = JSON.parse(fs.readFileSync(path.join(site, 'data/season.json')));
 
-export const slug = (s) => s.replace(/ø/g, 'o').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(site, out, { recursive: true, filter: (f) => !/[\\/](photos|logos)[\\/]/.test(f) });
@@ -23,14 +23,14 @@ let sharp = null;
 try { sharp = (await import('sharp')).default; } catch { console.log('Pictures will be used at full size.'); }
 
 const shapes = {};
-async function pictures(folder, names, shape, what) {
+async function pictures(folder, find, shape, what) {
   const found = {};
   const dir = path.join(site, folder);
   for (const file of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
     const ext = path.extname(file).toLowerCase();
     if (!['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg'].includes(ext)) continue;
-    const id = slug(path.basename(file, path.extname(file)));
-    if (!names.has(id)) { console.log(`::warning::"${folder}/${file}" does not match ${what}, so it was not used.`); continue; }
+    const id = find(path.basename(file, path.extname(file)));
+    if (!id) { console.log(`::warning::"${folder}/${file}" does not match ${what}, so it was not used.`); continue; }
     let data = fs.readFileSync(path.join(dir, file));
     let type = ext;
     if (sharp) try {
@@ -52,9 +52,12 @@ const trimmed = async (s) => {
   const framed = await sharp(data).extend({ top: 2, bottom: 2, left: 2, right: 2, background: edge }).png().toBuffer();
   return sharp(framed).trim().resize(640, 400, { fit: 'inside', withoutEnlargement: true });
 };
-const photos = await pictures('photos', people, (s) => s.resize(480, 480, { fit: 'cover', position: 'top', withoutEnlargement: true }), "a driver's name");
-const logos = await pictures('logos', companies, trimmed, 'a brand or F1 team');
-fs.writeFileSync(path.join(out, 'data/pictures.json'), JSON.stringify({ photos, logos, shapes: Object.fromEntries(Object.keys(logos).filter((k) => shapes[k]).map((k) => [k, shapes[k]])) }));
+const pages = JSON.parse(fs.readFileSync(path.join(root, 'tools/photo-pages.json')));
+const photos = await pictures('photos', (f) => whoIs(f, [...people], pages), (s) => s.resize(480, 480, { fit: 'cover', position: 'top', withoutEnlargement: true }), "a driver's name");
+const logos = await pictures('logos', (f) => (companies.has(slug(f)) ? slug(f) : null), trimmed, 'a brand or F1 team');
+const creditFile = path.join(site, 'photos/credits.txt');
+const credits = fs.existsSync(creditFile) ? readCredits(fs.readFileSync(creditFile, 'utf8')) : [];
+fs.writeFileSync(path.join(out, 'data/pictures.json'), JSON.stringify({ photos, logos, credits, shapes: Object.fromEntries(Object.keys(logos).filter((k) => shapes[k]).map((k) => [k, shapes[k]])) }));
 
 // Give scripts and styles a fresh address with each version, so nobody is stuck on an old copy.
 const hash = crypto.createHash('sha1');

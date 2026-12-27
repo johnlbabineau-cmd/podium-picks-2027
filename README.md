@@ -33,10 +33,10 @@ If `backend/Code.gs` changes later, paste the new version over the old one, then
 
 Cards show a helmet in team colours until there is a photo. Every brand and F1 team has its logo.
 
-- **Photos** go in [`site/photos`](https://github.com/johnlbabineau-cmd/podium-picks-2027/upload/main/site/photos), named after the driver, for example `Lando Norris.jpg`.
+- **Photos** go in `site/photos`. The [photo checklist](site/photos/README.md) lists every driver, with a link to free photos of them, the upload page, and how to add a photographer's credit.
 - **Logos** go in [`site/logos`](https://github.com/johnlbabineau-cmd/podium-picks-2027/upload/main/site/logos), named after the brand, for example `Porsche.png`. The [list of names](site/logos/README.md) is in that folder. Use just the logo, with no name beside or below it, on a white or see-through background.
 
-Those two links open GitHub's upload page. Drop in as many as you like at once and press **Commit changes**. The site crops, resizes and places them by itself in about two minutes. Use pictures you are allowed to use, because the site is public.
+On GitHub's upload page, drop in as many as you like at once and press **Commit changes**. The site crops, resizes and places them by itself in about two minutes. Use pictures you are allowed to use, because the site is public.
 
 ## Fix a result by hand
 

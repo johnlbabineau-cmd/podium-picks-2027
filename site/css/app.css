@@ -226,7 +226,7 @@ dialog > * + * { margin-top: 14px; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 .steps { display: grid; gap: 18px; counter-reset: s; } .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; counter-increment: s; }
 .steps li::before { content: counter(s); font: 800 24px/44px var(--display); text-align: center; background: var(--board); color: var(--yellow); height: 44px; border-radius: 4px; }
-.foot { padding: 28px 20px 36px; text-align: center; font-size: 15px; color: var(--soft); border-top: 1px solid var(--line); } .foot p { max-width: 70ch; margin: 0 auto 8px; } .foot .linkish { margin-left: 18px; }
+.foot { padding: 28px 20px 36px; text-align: center; font-size: 15px; color: var(--soft); border-top: 1px solid var(--line); } .foot p { max-width: 70ch; margin: 0 auto 8px; } .foot .linkish, #credits { margin-left: 18px; }
 
 @media (max-width: 860px) {
   .hero .wrap, .split, .duo { grid-template-columns: minmax(0, 1fr); }
