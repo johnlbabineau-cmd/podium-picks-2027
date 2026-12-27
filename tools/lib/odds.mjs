@@ -90,7 +90,8 @@ async function polymarket(cat, io) {
 const round = (n) => Math.round(n * 1000) / 1000;
 
 // Refresh every prediction that is still open. Once one closes, its odds never change again.
-export async function updateOdds({ season, previous, io, value, log = () => {} }) {
+// `starting` holds the odds to use until a market opens (see estimates.mjs).
+export async function updateOdds({ season, previous, starting = {}, io, value, log = () => {} }) {
   const cats = { ...(previous?.cats || {}) };
   const problems = [];
   let moved = false;
@@ -100,7 +101,16 @@ export async function updateOdds({ season, previous, io, value, log = () => {} }
     for (const [name, read] of [['Kalshi', kalshi], ['Polymarket', polymarket]]) {
       try { for (const rows of await read(cat, io)) { const c = chances(rows, cat, season); if (c) reads.push([name, c]); } } catch (e) { problems.push(`${cat.id}: ${name}: ${e.message}`); }
     }
-    if (!reads.length) continue; // Keep the last good odds, if there are any.
+    if (!reads.length) {
+      const now = cats[cat.id], base = starting[cat.id];
+      if (now && !now.kind) continue; // A market had this before: keep its last good odds.
+      if (base && JSON.stringify(now?.chances) !== JSON.stringify(base.chances)) {
+        cats[cat.id] = { chances: base.chances, from: base.from, kind: base.kind, at: base.at || new Date(io.now).toISOString() };
+        moved = true;
+        log(`${cat.id}: starting odds, ${base.kind}`);
+      }
+      continue;
+    }
     // More than one market: take the average. An option only one of them lists uses that one.
     const next = {};
     for (const id of cat.options) { const all = reads.map(([, c]) => c[id]).filter((v) => v !== undefined); if (all.length) next[id] = all.reduce((a, b) => a + b) / all.length; }

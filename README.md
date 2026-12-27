@@ -9,7 +9,7 @@ A predictions league for the 2027 racing season. Friends make 15 picks, each one
 | Part | Where it lives | What it does |
 | --- | --- | --- |
 | The website | This repository, published by GitHub Pages | Everything people see |
-| Results and odds | `.github/workflows/publish.yml`, every two hours | Reads results from Wikipedia, NASCAR and the Jolpica F1 feed, and odds from Kalshi and Polymarket, then republishes the site |
+| Results and odds | `.github/workflows/publish.yml`, every two hours | Reads results from Wikipedia, NASCAR and the Jolpica F1 feed, and odds from Kalshi and Polymarket, fills any gaps with sportsbook odds or an estimate, then republishes the site |
 | Sign-ups, picks and emails | A Google Sheet with a small script behind it | Saves picks, refuses late ones, sends the emails |
 
 ## Switch on sign-ups and emails
@@ -56,16 +56,22 @@ Don't remove a driver after people have started picking, because their saved pic
 
 ## Points
 
-- **Winner picks** pay by the odds: 10 divided by the chance that Kalshi and Polymarket give it, from 10 up to 100 points. A 1 in 4 chance pays 40. If both sites have a market, the two are averaged. If neither does, a right pick pays a flat 25.
+- **Winner picks** pay by the odds: 10 divided by the chance of winning, from 10 up to 200 points. A 1 in 4 chance pays 40, and anything at 5% or less pays 200.
 - **F1 drivers:** the champion pays by the odds. Every other place is 5 if exact, 3 if one place off, 1 if two off.
 - **F1 constructors:** the same, with place points doubled.
 - **NASCAR top 16:** the same as F1 drivers, plus 2 for every driver who makes the top 16.
 
-Odds are read every two hours into [`site/data/odds.json`](site/data/odds.json). When a prediction closes, its odds are frozen, so the same pick pays everyone the same. Brand odds are added up from cars or drivers where a market lists those.
+Every prediction has odds. The site uses the first of these that exists:
+
+1. **Kalshi and Polymarket.** Checked every two hours, and averaged if both have a market.
+2. **Sportsbooks.** Published odds typed into [`tools/sportsbooks.json`](tools/sportsbooks.json). Right now that is the Daytona 500.
+3. **Our estimate.** Worked out from the last five years of real results in [`tools/history.json`](tools/history.json), using the recipe in [`tools/lib/estimates.mjs`](tools/lib/estimates.mjs). Tested on 102 past winners, its favorite won 34 times and the winner was in its top three 69 times.
+
+The site switches to a prediction market by itself when one opens. Market odds are read every two hours into [`site/data/odds.json`](site/data/odds.json). When a prediction closes, its odds are frozen, so the same pick pays everyone the same. Brand odds are added up from cars or drivers where a market lists those.
 
 In 2026 these had a market: F1 drivers, F1 constructors, NASCAR, Daytona 24, Daytona 500, Indy 500, Monaco and Le Mans. The race markets only opened between 4 and 30 days before the race. The other seven had none.
 
-The numbers behind this are `perChance`, `min`, `max` and `winner` at the top of [`site/data/season.json`](site/data/season.json). The rules are in [`site/js/scoring.js`](site/js/scoring.js). The website and the emails share that file.
+The numbers behind this are `perChance`, `min` and `max` at the top of [`site/data/season.json`](site/data/season.json). The rules are in [`site/js/scoring.js`](site/js/scoring.js). The website and the emails share that file.
 
 ## For developers
 

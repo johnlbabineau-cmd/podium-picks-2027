@@ -13,11 +13,11 @@ const poly = (title, end, rows, id = title) => ({ id, title, endDate: end, marke
 const kalshi = (ticker, title, when, rows) => ({ event_ticker: ticker, title, markets: rows.map(([n, b, a, l]) => ({ yes_sub_title: n, status: 'active', yes_bid_dollars: String(b), yes_ask_dollars: String(a ?? b + 0.02), last_price_dollars: String(l ?? 0), occurrence_datetime: when })) });
 const io = (now, { k = {}, p = {} } = {}) => ({ now, year: 2027, json: async (u) => { const s = u.match(/series_ticker=(\w+)/)?.[1]; if (s) return { events: k[s] || [] }; return p[u.match(/tag_slug=([\w-]+)/)[1]] || []; } });
 
-test('10 divided by the chance, between 10 and 100', () => {
-  assert.deepEqual([0.95, 0.5, 0.4, 0.25, 0.1, 0.02, 0, undefined].map(value), [11, 20, 25, 40, 100, 100, 100, 100]);
+test('10 divided by the chance, between 10 and 200', () => {
+  assert.deepEqual([0.95, 0.5, 0.4, 0.25, 0.1, 0.06, 0.05, 0.02, 0, undefined].map(value), [11, 20, 25, 40, 100, 167, 200, 200, 200, 200]);
   assert.equal(value(1), 10);
 });
-test('no market means the flat rate', () => {
+test('no odds at all means the flat rate', () => {
   assert.equal(winnerPoints(cat('wrc'), 'toyota', P, {}), 25); assert.equal(winnerPoints(cat('f1-drivers'), 'max-verstappen', P, undefined), 5); assert.equal(winnerPoints(cat('f1-teams'), 'mercedes', P, {}), 10);
 });
 test('the champion pays by the odds; every other place is unchanged', () => {

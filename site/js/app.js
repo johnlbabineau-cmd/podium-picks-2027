@@ -53,8 +53,12 @@ function chance(c, id) {
 const price = (c, id) => `<span class="price"><b>${worth(c, id)} pts</b>${market(c) ? `<span>${chance(c, id)}</span>` : ''}</span>`;
 function oddsNote(c) {
   const m = market(c);
-  if (locked(c)) return m ? `Points were set by the odds on ${m.from.join(' and ')} when this closed.` : 'No prediction market covered this, so a right pick pays a flat 25.';
-  return m ? `Odds from ${m.from.join(' and ')}, last changed ${day(m.at)}. Points are final when this closes.` : 'No Kalshi or Polymarket odds for this yet, so a right pick pays a flat 25. If a market opens, points switch to its odds.';
+  if (!m) return `A right pick pays a flat ${state.season.points.winner}.`;
+  if (locked(c)) return `Points were set by ${{ estimate: 'our estimate from past results', sportsbook: 'sportsbook odds' }[m.kind] || `the odds on ${m.from.join(' and ')}`} when this closed.`;
+  const later = 'If Kalshi or Polymarket opens a market, points switch to it. They are final when this closes.';
+  if (m.kind === 'estimate') return `We found no published odds yet, so this is our estimate from past results. ${later}`;
+  if (m.kind === 'sportsbook') return `Sportsbook odds from ${day(m.at)}. ${later}`;
+  return `Odds from ${m.from.join(' and ')}, last changed ${day(m.at)}. Points are final when this closes.`;
 }
 const driverBust = (id) => { const d = state.season.drivers[id]; return bust(d.name, d.c1, d.c2); };
 
@@ -310,22 +314,28 @@ ${open && mine[open] && locked(cat(open)) ? `<section id="detail"><div class="se
 
 /* ---------- How it works ---------- */
 function pointsNow() {
-  const row = (c) => { const m = market(c); const best = m && c.options.filter((id) => m.chances[id] !== undefined).sort((x, y) => m.chances[y] - m.chances[x])[0]; return `<tr><td><a href="#/pick/${c.id}">${esc(c.short)}</a></td><td>${m ? esc(m.from.join(' and ')) : '<span class="soft">No market yet</span>'}</td><td>${best ? `${esc(entry(c, best).name)}, ${chance(c, best).replace(' chance', '')}` : ''}</td><td class="r"><b>${best ? worth(c, best) : state.season.points.winner}</b></td></tr>`; };
+  const row = (c) => { const m = market(c); const best = m && c.options.filter((id) => m.chances[id] !== undefined).sort((x, y) => m.chances[y] - m.chances[x])[0]; return `<tr><td><a href="#/pick/${c.id}">${esc(c.short)}</a></td><td>${m ? esc(m.from.join(' and ')) : '<span class="soft">None yet</span>'}</td><td>${best ? `${esc(entry(c, best).name)}, ${chance(c, best).replace(' chance', '')}` : ''}</td><td class="r"><b>${best ? worth(c, best) : state.season.points.winner}</b></td></tr>`; };
   return `<div class="scroll"><table><thead><tr><th>Prediction</th><th>Odds from</th><th>Favorite</th><th class="r">Pays</th></tr></thead><tbody>${byClosing().map(row).join('')}</tbody></table></div>`;
 }
 
 function how() {
-  const P = state.season.points;
+  const P = state.season.points, sample = [0.5, 0.25, 0.15, 0.1, P.perChance / P.max];
   main.innerHTML = `<div class="wrap page narrow"><div><h1>How it works</h1></div>
 <ol class="steps"><li><div><h3>Make your picks</h3><p>There are 15. Do them all now or a few at a time. You can change a pick until it closes.</p></div></li>
 <li><div><h3>Add your name and email</h3><p>We email you a 6-digit code, so there is no password. Your email is never shown to anyone else.</p></div></li>
 <li><div><h3>Picks lock when racing starts</h3><p>Each prediction closes when its first event starts. Nobody can see your pick before then.</p></div></li>
 <li><div><h3>Watch the standings</h3><p>Results are checked every two hours and points add themselves.</p></div></li></ol>
-<section id="points"><div class="sec-head"><h2>Points follow the odds</h2></div><p>The less likely your pick, the more it pays. Points are 10 divided by the chance that Kalshi and Polymarket, two prediction markets, give it. The least is ${P.min} and the most is ${P.max}.</p>
-<div class="scroll" style="margin:14px 0"><table><thead><tr><th>Chance</th>${[0.5, 0.33, 0.25, 0.15, 0.1].map((x) => `<th class="r">${Math.round(x * 100)}%${x === 0.1 ? ' or less' : ''}</th>`).join('')}</tr></thead><tbody><tr><td>Points</td>${[0.5, 0.33, 0.25, 0.15, 0.1].map((x) => `<td class="r"><b>${oddsPoints(x, P)}</b></td>`).join('')}</tr></tbody></table></div>
-<p>Odds are checked every two hours. When a prediction closes, its points are final and the same for everyone, so picking early or late makes no difference.</p></section>
+<section id="points"><div class="sec-head"><h2>Points follow the odds</h2></div><p>The less likely your pick, the more it pays. Points are 10 divided by your pick's chance of winning. The least is ${P.min} and the most is ${P.max}.</p>
+<div class="scroll" style="margin:14px 0"><table><thead><tr><th>Chance</th>${sample.map((x, i) => `<th class="r">${Math.round(x * 100)}%${i === sample.length - 1 ? ' or less' : ''}</th>`).join('')}</tr></thead><tbody><tr><td>Points</td>${sample.map((x) => `<td class="r"><b>${oddsPoints(x, P)}</b></td>`).join('')}</tr></tbody></table></div>
+<p>When a prediction closes, its points are final and the same for everyone, so picking early or late makes no difference.</p></section>
+<section id="odds"><div class="sec-head"><h2>Where the odds come from</h2></div><p>Every prediction uses the first of these that exists:</p>
+<div class="scroll" style="margin:14px 0"><table><tbody>
+<tr><td><b>1. Prediction markets</b></td><td>Kalshi and Polymarket, checked every two hours. If both cover it, we use the average.</td></tr>
+<tr><td><b>2. Sportsbooks</b></td><td>Published betting odds, with each driver's chance added up by brand.</td></tr>
+<tr><td><b>3. Our estimate</b></td><td>Worked out from past results, with recent years counting most. Every entry keeps a small chance, including newcomers.</td></tr></tbody></table></div>
+<p>An estimate is a fair guess, not a market price. We tried the method on 102 past winners. Its favorite won 34 times, and the winner was in its top three 69 times.</p></section>
 <section><div class="sec-head"><h2>What each kind of pick pays</h2></div><div class="scroll"><table><tbody>
-<tr><td><b>Winner picks</b></td><td>By the odds. If neither site has a market for it, a flat ${P.winner}.</td></tr>
+<tr><td><b>Winner picks</b></td><td>By the odds.</td></tr>
 <tr><td><b>F1 drivers</b></td><td>The champion pays by the odds. Every other place: ${P.exact} if exact, ${P.one} if one place off, ${P.two} if two places off.</td></tr>
 <tr><td><b>F1 constructors</b></td><td>The champion pays by the odds. Every other place: ${P.exact * 2} if exact, ${P.one * 2} if one place off, ${P.two * 2} if two places off.</td></tr>
 <tr><td><b>NASCAR top 16</b></td><td>The same as F1 drivers, plus ${P.inTop16} for every driver who makes the top 16.</td></tr></tbody></table></div>

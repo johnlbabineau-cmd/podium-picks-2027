@@ -1,7 +1,8 @@
 // Scoring rules. The website and the email sender both use this one file.
 //
-// Winner picks follow the betting-market odds: 10 divided by the chance, from 10 up to 100 points.
-//   A 1 in 4 chance pays 40. If nobody runs a market for it, a right pick pays a flat 25.
+// Winner picks follow the odds: 10 divided by the chance, from 10 up to 200 points. A 1 in 4 chance pays 40.
+//   Every prediction has odds: from a prediction market, else sportsbooks, else an estimate from past results.
+//   The flat rate (`points.winner`) is only a safety net for a prediction with no odds at all.
 //   The odds stop moving when a prediction closes, so the same pick pays everyone the same.
 // Order picks (F1 drivers, NASCAR): 5 for the exact place, 3 if one place off, 1 if two places off.
 //   First place is the champion, so getting it exactly right pays by the odds instead.

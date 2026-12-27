@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { updateResults, syncF1Deadlines, syncIndyEntries } from './lib/results.mjs';
 import { updateOdds } from './lib/odds.mjs';
+import { startingOdds } from './lib/estimates.mjs';
 import { oddsPoints } from '../site/js/scoring.js';
 
 const path = (p) => new URL(`../site/data/${p}`, import.meta.url);
@@ -40,7 +41,7 @@ for (const sync of [syncF1Deadlines, syncIndyEntries]) {
 }
 if (notes.length) { console.log(notes.join('\n')); fs.writeFileSync(path('season.json'), formatJson(season)); }
 
-const odds = await updateOdds({ season, previous: read('odds.json', {}), io: { ...io, year: season.year }, value: (c) => oddsPoints(c, season.points), log: console.log });
+const odds = await updateOdds({ season, previous: read('odds.json', {}), starting: startingOdds(season), io: { ...io, year: season.year }, value: (c) => oddsPoints(c, season.points), log: console.log });
 odds.problems.forEach((p) => console.log(`Problem: ${p}`));
 if (odds.moved) fs.writeFileSync(path('odds.json'), `${JSON.stringify({ cats: odds.cats }, null, 1)}\n`);
 
