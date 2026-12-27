@@ -1,1 +1,97 @@
-{ "cats": {} }
+{
+ "cats": {
+  "nascar": {
+   "chances": {
+    "kyle-larson": 0.161,
+    "christopher-bell": 0.124,
+    "denny-hamlin": 0.106,
+    "ryan-blaney": 0.143,
+    "tyler-reddick": 0.041,
+    "chase-briscoe": 0.069,
+    "joey-logano": 0.023,
+    "william-byron": 0.051,
+    "ty-gibbs": 0.041,
+    "austin-cindric": 0.014,
+    "bubba-wallace": 0.014,
+    "chase-elliott": 0.037,
+    "daniel-suarez": 0.014,
+    "carson-hocevar": 0.023,
+    "ryan-preece": 0.005,
+    "chris-buescher": 0.014,
+    "shane-van-gisbergen": 0.005,
+    "ross-chastain": 0.014,
+    "michael-mcdowell": 0.005,
+    "todd-gilliland": 0.005,
+    "josh-berry": 0.005,
+    "erik-jones": 0.005,
+    "austin-dillon": 0.005,
+    "aj-allmendinger": 0.005,
+    "alex-bowman": 0.005,
+    "zane-smith": 0.005,
+    "ricky-stenhouse-jr": 0.005,
+    "riley-herbst": 0.005,
+    "noah-gragson": 0.005,
+    "cole-custer": 0.005,
+    "connor-zilisch": 0.005,
+    "ty-dillon": 0.005,
+    "cody-ware": 0.005,
+    "austin-hill": 0.005,
+    "corey-heim": 0.023,
+    "jesse-love": 0.005
+   },
+   "from": [
+    "Kalshi"
+   ],
+   "at": "2026-12-27T18:40:04.054Z"
+  },
+  "f1-drivers": {
+   "chances": {
+    "kimi-antonelli": 0.245,
+    "max-verstappen": 0.363,
+    "george-russell": 0.066,
+    "lando-norris": 0.071,
+    "lewis-hamilton": 0.071,
+    "charles-leclerc": 0.052,
+    "oscar-piastri": 0.042,
+    "isack-hadjar": 0.024,
+    "liam-lawson": 0.005,
+    "pierre-gasly": 0.005,
+    "arvid-lindblad": 0.005,
+    "franco-colapinto": 0.005,
+    "oliver-bearman": 0.005,
+    "gabriel-bortoleto": 0.005,
+    "nico-hulkenberg": 0.005,
+    "carlos-sainz": 0.005,
+    "fernando-alonso": 0.005,
+    "alexander-albon": 0.005,
+    "lance-stroll": 0.005,
+    "valtteri-bottas": 0.005,
+    "sergio-perez": 0.005,
+    "rafael-camara": 0.005
+   },
+   "from": [
+    "Kalshi"
+   ],
+   "at": "2026-12-27T18:40:04.054Z"
+  },
+  "f1-teams": {
+   "chances": {
+    "mercedes": 0.381,
+    "ferrari": 0.114,
+    "red-bull": 0.327,
+    "mclaren": 0.139,
+    "racing-bulls": 0.005,
+    "alpine": 0.005,
+    "haas": 0.005,
+    "audi": 0.01,
+    "williams": 0.005,
+    "aston-martin": 0.005,
+    "cadillac": 0.005
+   },
+   "from": [
+    "Kalshi"
+   ],
+   "at": "2026-12-27T18:40:04.054Z"
+  }
+ }
+}
