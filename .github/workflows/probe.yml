@@ -7,22 +7,12 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          mkdir -p probe && cd probe
-          UA="PodiumPicks/1.0 (https://github.com/johnlbabineau-cmd/podium-picks-2027)"
-          get(){ echo "== $1"; curl -sS -m 40 -A "$UA" -o "$2" -w '%{http_code} %{size_download}\n' "$1"; }
-          W="https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&prop=text&redirects=1&page="
-          for p in 2026_24_Hours_of_Daytona 2026_Daytona_500 2026_24_Hours_of_Le_Mans 2026_24_Hours_of_N%C3%BCrburgring 2026_24_Hours_of_Spa 2026_Bathurst_1000 2026_Indianapolis_500 2026_Monaco_Grand_Prix 2026_World_Rally_Championship 2026_FIA_World_Endurance_Championship 2026_IMSA_SportsCar_Championship 2026_Supercars_Championship 2026_NASCAR_Cup_Series 2026_Formula_One_World_Championship 2027_World_Rally_Championship 2027_FIA_World_Endurance_Championship 2027_IMSA_SportsCar_Championship 2027_Supercars_Championship 2027_NASCAR_Cup_Series 2027_Formula_One_World_Championship 2027_IndyCar_Series 2027_24_Hours_of_Daytona 2027_Daytona_500 2027_24_Hours_of_Le_Mans 2027_Indianapolis_500 2027_24_Hours_of_Spa; do get "$W$p" "wiki-$p.json"; sleep 0.6; done
-          get "https://api.jolpi.ca/ergast/f1/2026/driverstandings.json?limit=60" jolpica-drivers-2026.json
-          get "https://api.jolpi.ca/ergast/f1/2026/constructorstandings.json?limit=60" jolpica-constructors-2026.json
-          get "https://api.jolpi.ca/ergast/f1/2026/circuits/monaco/results/1.json" jolpica-monaco-2026.json
-          get "https://api.jolpi.ca/ergast/f1/2027.json?limit=40" jolpica-2027.json
-          get "https://api.jolpi.ca/ergast/f1/2027/driverstandings.json" jolpica-drivers-2027.json
-          get "https://cf.nascar.com/cacher/2026/1/final/1-drivers-points.json" nascar-a.json
-          get "https://site.web.api.espn.com/apis/v2/sports/racing/nascar-premier/standings?season=2026" espn-nascar.json
-          ls -la
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/odds-probe.mjs
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe && git commit -m "probe data" && git push
+          git add probe && git commit -m "odds data" && git push
