@@ -1,1 +1,51 @@
-{ "cats": {} }
+{
+ "checkedAt": "2026-12-27T18:09:06.926Z",
+ "cats": {
+  "wrc": {
+   "status": "none"
+  },
+  "daytona24": {
+   "status": "none"
+  },
+  "imsa": {
+   "status": "none"
+  },
+  "nascar": {
+   "status": "none"
+  },
+  "daytona500": {
+   "status": "none"
+  },
+  "supercars": {
+   "status": "none"
+  },
+  "f1-drivers": {
+   "status": "none"
+  },
+  "f1-teams": {
+   "status": "none"
+  },
+  "wec": {
+   "status": "none"
+  },
+  "nurburgring24": {
+   "status": "none"
+  },
+  "indy500": {
+   "status": "none"
+  },
+  "monaco": {
+   "status": "none"
+  },
+  "lemans24": {
+   "status": "none"
+  },
+  "spa24": {
+   "status": "none"
+  },
+  "bathurst": {
+   "status": "none"
+  }
+ },
+ "watching": {}
+}
