@@ -92,6 +92,229 @@
     "Kalshi"
    ],
    "at": "2026-12-27T18:40:04.054Z"
+  },
+  "wrc": {
+   "chances": {
+    "toyota": 0.732,
+    "ford": 0.168,
+    "lancia": 0.025,
+    "skoda": 0.025,
+    "pro": 0.025,
+    "rmc": 0.025
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "daytona24": {
+   "chances": {
+    "porsche": 0.415,
+    "cadillac": 0.259,
+    "bmw": 0.226,
+    "aston-martin": 0.1
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "imsa": {
+   "chances": {
+    "cadillac": 0.437,
+    "porsche": 0.364,
+    "bmw": 0.124,
+    "aston-martin": 0.075
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "daytona500": {
+   "chances": {
+    "chevrolet": 0.353,
+    "toyota": 0.301,
+    "ford": 0.321,
+    "dodge": 0.025
+   },
+   "from": [
+    "Sportsbooks"
+   ],
+   "kind": "sportsbook",
+   "at": "2026-12-18T12:00:00Z"
+  },
+  "supercars": {
+   "chances": {
+    "ford": 0.791,
+    "toyota": 0.125,
+    "chevrolet": 0.084
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "wec": {
+   "chances": {
+    "toyota": 0.451,
+    "ferrari": 0.224,
+    "bmw": 0.146,
+    "cadillac": 0.088,
+    "mclaren": 0.019,
+    "ford": 0.019,
+    "aston-martin": 0.032,
+    "genesis": 0.02
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "nurburgring24": {
+   "chances": {
+    "mercedes": 0.144,
+    "porsche": 0.182,
+    "bmw": 0.2,
+    "audi": 0.072,
+    "ferrari": 0.044,
+    "aston-martin": 0.11,
+    "lamborghini": 0.064,
+    "mclaren": 0.036,
+    "ford": 0.075,
+    "toyota": 0.036,
+    "other": 0.036
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "indy500": {
+   "chances": {
+    "felix-rosenqvist": 0.046,
+    "alex-palou": 0.17,
+    "david-malukas": 0.088,
+    "pato-oward": 0.108,
+    "kyle-kirkwood": 0.12,
+    "josef-newgarden": 0.059,
+    "scott-mclaughlin": 0.072,
+    "scott-dixon": 0.019,
+    "christian-lundgaard": 0.104,
+    "will-power": 0.003,
+    "marcus-ericsson": 0.068,
+    "alexander-rossi": 0.024,
+    "christian-rasmussen": 0.01,
+    "marcus-armstrong": 0.011,
+    "mick-schumacher": 0.003,
+    "colton-herta": 0.005,
+    "takuma-sato": 0.011,
+    "conor-daly": 0.016,
+    "ryan-hunter-reay": 0.003,
+    "graham-rahal": 0.003,
+    "louis-foster": 0.003,
+    "kyffin-simpson": 0.003,
+    "rinus-veekay": 0.021,
+    "nolan-siegel": 0.003,
+    "dennis-hauger": 0.003,
+    "josh-pierson": 0.003,
+    "alex-dunne": 0.003,
+    "nikita-johnson": 0.003,
+    "other-driver": 0.015
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "monaco": {
+   "chances": {
+    "kimi-antonelli": 0.16,
+    "max-verstappen": 0.138,
+    "george-russell": 0.113,
+    "lando-norris": 0.104,
+    "lewis-hamilton": 0.094,
+    "charles-leclerc": 0.088,
+    "oscar-piastri": 0.07,
+    "isack-hadjar": 0.049,
+    "liam-lawson": 0.031,
+    "pierre-gasly": 0.023,
+    "arvid-lindblad": 0.011,
+    "franco-colapinto": 0.004,
+    "oliver-bearman": 0.004,
+    "gabriel-bortoleto": 0.004,
+    "nico-hulkenberg": 0.004,
+    "carlos-sainz": 0.028,
+    "fernando-alonso": 0.021,
+    "alexander-albon": 0.011,
+    "lance-stroll": 0.004,
+    "valtteri-bottas": 0.007,
+    "sergio-perez": 0.021,
+    "rafael-camara": 0.004,
+    "other-driver": 0.004
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "lemans24": {
+   "chances": {
+    "toyota": 0.272,
+    "ferrari": 0.228,
+    "bmw": 0.129,
+    "cadillac": 0.154,
+    "mclaren": 0.05,
+    "ford": 0.05,
+    "aston-martin": 0.067,
+    "genesis": 0.05
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "spa24": {
+   "chances": {
+    "porsche": 0.216,
+    "mercedes": 0.113,
+    "bmw": 0.121,
+    "ferrari": 0.178,
+    "aston-martin": 0.079,
+    "mclaren": 0.045,
+    "audi": 0.04,
+    "lamborghini": 0.075,
+    "ford": 0.033,
+    "chevrolet": 0.033,
+    "toyota": 0.033,
+    "other": 0.033
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
+  },
+  "bathurst": {
+   "chances": {
+    "ford": 0.502,
+    "toyota": 0.115,
+    "chevrolet": 0.383
+   },
+   "from": [
+    "Our estimate"
+   ],
+   "kind": "estimate",
+   "at": "2026-12-27T19:00:43.907Z"
   }
  }
 }
