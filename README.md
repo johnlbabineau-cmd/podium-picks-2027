@@ -14,7 +14,7 @@ A predictions league for the 2027 racing season. Friends make 15 picks, each one
 
 ## Switch on sign-ups and emails
 
-Until this is done the site runs in try-out mode: people can make picks, but they stay on their own device.
+**Already done for this league** (December 27, 2026). These steps are here in case you ever need to set it up again. Without them the site runs in try-out mode, where picks stay on each person's own device.
 
 1. While signed in to a personal Google account, open https://sheets.new and name the sheet `Podium Picks 2027`.
 2. In the sheet's menu, choose **Extensions**, then **Apps Script**.

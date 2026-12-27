@@ -267,7 +267,7 @@ function thumbSmall(c, id) {
 
 function results() {
   const all = byClosing(), shut = all.filter(locked), open = all.filter((c) => !locked(c));
-  main.innerHTML = `<div class="wrap page"><div><h1>Results</h1><p class="lede">${shut.length ? 'What has really happened so far. A result counts once it has been confirmed and has not changed for a few hours.' : 'Nothing has started yet. The first result will be the Daytona 24 on January 31.'}</p></div>
+  main.innerHTML = `<div class="wrap page"><div><h1>Results</h1><p class="lede">${shut.length ? 'What has really happened so far. A result counts once it has been confirmed and has not changed for a few hours.' : 'Nothing has started yet. The first points can come right after the Monte Carlo Rally, which ends on January 24.'}</p></div>
 ${shut.length ? `<div class="grid2">${shut.map(resultCard).join('')}</div>` : ''}${open.length ? `<section class="narrow"><div class="sec-head"><h2>Still to come</h2></div>${pickList(open)}</section>` : ''}</div>`;
 }
 
