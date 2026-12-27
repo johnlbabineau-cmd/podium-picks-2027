@@ -1,0 +1,7 @@
+NOPAGE wec2019
+NOPAGE wec2020
+429 ps://api.jolpi.ca/ergast/f1/2025/circuits/monaco/results.json?limit=40
+429 ps://api.jolpi.ca/ergast/f1/2025/circuits/monaco/results.json?limit=40
+429 ps://api.jolpi.ca/ergast/f1/2025/circuits/monaco/results.json?limit=40
+429 ps://api.jolpi.ca/ergast/f1/2025/circuits/monaco/results.json?limit=40
+429 ps://api.jolpi.ca/ergast/f1/2025/circuits/monaco/results.json?limit=40
