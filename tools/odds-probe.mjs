@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+fs.mkdirSync('probe',{recursive:true});
 const UA={'User-Agent':'PodiumPicks/1.0 (https://github.com/johnlbabineau-cmd/podium-picks-2027)',Accept:'application/json'};
 const log=[];const get=async u=>{for(let i=0;i<4;i++){try{const r=await fetch(u,{headers:UA,signal:AbortSignal.timeout(40000)});if(r.ok)return await r.json();log.push(r.status+' '+u.slice(0,160));if(r.status===404||r.status===403)return null}catch(e){log.push('ERR '+e.message+' '+u.slice(0,120))}await new Promise(k=>setTimeout(k,1500*(i+1)))}return null};
 const RE=/\bf1\b|formula ?(1|one)|grand prix|nascar|daytona|indy ?car|indy(anapolis)? ?500|le mans|\bwrc\b|rally|\bwec\b|endurance|\bimsa\b|rolex 24|supercars|bathurst|n.rburgring|\bspa 24|24 hours|motorsport|motogp|constructor/i;
