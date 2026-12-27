@@ -1,0 +1,1211 @@
+{
+ "year": 2027,
+ "name": "Podium Picks 2027",
+ "points": {
+  "winner": 25,
+  "exact": 5,
+  "one": 3,
+  "two": 1,
+  "inTop16": 2
+ },
+ "categories": [
+  {
+   "id": "wrc",
+   "group": "title",
+   "title": "Which brand wins the World Rally Championship?",
+   "short": "WRC title",
+   "board": "WRC TITLE",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-01-21T12:00:00Z",
+   "opens": "the Monte Carlo Rally starts",
+   "last": "Toyota",
+   "source": {
+    "type": "wikiStandings",
+    "page": "2027_World_Rally_Championship",
+    "heading": "for (Manufacturers|Constructors)"
+   },
+   "options": ["toyota", "ford", "lancia", "skoda", "pro", "rmc"],
+   "crews": {
+    "toyota": ["Elfyn Evans, Toyota Racing", "Oliver Solberg, Toyota Racing", "Kalle Rovanperä, Gazoo Racing Toyota", "Ott Tänak, Gazoo Racing Toyota", "Sami Pajari, Toyota Racing", "Takamoto Katsuta, Gazoo Racing Toyota"],
+    "ford": ["Mārtiņš Sesks, M-Sport Ford", "Jon Armstrong, M-Sport Ford", "Josh McErlean, M-Sport Ford", "Robert Virves, M-Sport Ford", "Romet Jürgenson, M-Sport Ford"],
+    "lancia": ["Yohan Rossel, PH Sport", "Nikolay Gryazin, PH Sport"],
+    "skoda": ["Teemu Suninen, Toksport", "Pablo Sarrazin, Toksport"],
+    "pro": ["Stéphane Lefebvre, Project Rally One", "Léo Rossel, Project Rally One"],
+    "rmc": []
+   },
+   "car": "rally",
+   "endAt": "2027-11-28T15:00:00Z",
+   "season": true,
+   "counts": "the manufacturers' (constructors') title"
+  },
+  {
+   "id": "daytona24",
+   "group": "race",
+   "title": "Which brand wins the Daytona 24 outright?",
+   "short": "Daytona 24",
+   "board": "DAYTONA 24",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-01-30T18:40:00Z",
+   "opens": "the green flag drops",
+   "last": "Porsche",
+   "source": {
+    "type": "wikiRace",
+    "page": "2027_24_Hours_of_Daytona"
+   },
+   "options": ["porsche", "cadillac", "bmw", "aston-martin"],
+   "crews": {
+    "porsche": ["Felipe Nasr, Porsche Penske", "Julien Andlauer, Porsche Penske", "Kévin Estre, Porsche Penske", "Laurin Heinrich, Porsche Penske", "Laurens Vanthoor, Porsche Penske", "Sébastien Bourdais, JDC-Miller"],
+    "cadillac": ["Jack Aitken, Cadillac Whelen", "Earl Bamber, Cadillac Whelen", "Ricky Taylor, Wayne Taylor Racing", "Filipe Albuquerque, Wayne Taylor Racing", "Jordan Taylor, Wayne Taylor Racing", "Louis Delétraz, Wayne Taylor Racing"],
+    "bmw": ["Dries Vanthoor, BMW Team WRT", "Raffaele Marciello, BMW Team WRT", "Kevin Magnussen, BMW Team WRT", "Sheldon van der Linde, BMW Team WRT", "René Rast, BMW Team WRT", "Robin Frijns, BMW Team WRT"],
+    "aston-martin": ["Ross Gunn, Aston Martin THOR", "Roman De Angelis, Aston Martin THOR", "Alex Riberas, Aston Martin THOR"]
+   },
+   "car": "proto",
+   "endAt": "2027-01-31T18:45:00Z",
+   "counts": "the overall winner"
+  },
+  {
+   "id": "imsa",
+   "group": "title",
+   "title": "Which brand wins the IMSA championship?",
+   "short": "IMSA title",
+   "board": "IMSA TITLE",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-01-30T18:40:00Z",
+   "opens": "the Daytona 24 starts",
+   "last": "Cadillac",
+   "source": {
+    "type": "wikiStandings",
+    "page": "2027_IMSA_SportsCar_Championship",
+    "heading": "Manufacturers.*GTP"
+   },
+   "options": ["cadillac", "porsche", "bmw", "aston-martin"],
+   "crews": {
+    "porsche": ["Felipe Nasr, Porsche Penske", "Julien Andlauer, Porsche Penske", "Kévin Estre, Porsche Penske", "Laurin Heinrich, Porsche Penske", "Laurens Vanthoor, Porsche Penske", "Sébastien Bourdais, JDC-Miller"],
+    "cadillac": ["Jack Aitken, Cadillac Whelen", "Earl Bamber, Cadillac Whelen", "Ricky Taylor, Wayne Taylor Racing", "Filipe Albuquerque, Wayne Taylor Racing", "Jordan Taylor, Wayne Taylor Racing", "Louis Delétraz, Wayne Taylor Racing"],
+    "bmw": ["Dries Vanthoor, BMW Team WRT", "Raffaele Marciello, BMW Team WRT", "Kevin Magnussen, BMW Team WRT", "Sheldon van der Linde, BMW Team WRT", "René Rast, BMW Team WRT", "Robin Frijns, BMW Team WRT"],
+    "aston-martin": ["Ross Gunn, Aston Martin THOR", "Roman De Angelis, Aston Martin THOR", "Alex Riberas, Aston Martin THOR"]
+   },
+   "car": "proto",
+   "endAt": "2027-10-10T03:00:00Z",
+   "season": true,
+   "counts": "the GTP manufacturers' title"
+  },
+  {
+   "id": "nascar",
+   "group": "table",
+   "title": "Who finishes in the NASCAR Cup top 16, and in what order?",
+   "short": "NASCAR top 16",
+   "board": "NASCAR",
+   "type": "top16",
+   "kind": "driver",
+   "lockAt": "2027-02-19T00:00:00Z",
+   "opens": "the Daytona Duels start",
+   "last": "Kyle Larson",
+   "source": {
+    "type": "nascar",
+    "year": 2027,
+    "page": "2027_NASCAR_Cup_Series"
+   },
+   "options": ["kyle-larson", "christopher-bell", "denny-hamlin", "ryan-blaney", "tyler-reddick", "chase-briscoe", "joey-logano", "william-byron", "ty-gibbs", "austin-cindric", "bubba-wallace", "chase-elliott", "daniel-suarez", "carson-hocevar", "ryan-preece", "chris-buescher", "shane-van-gisbergen", "ross-chastain", "michael-mcdowell", "todd-gilliland", "josh-berry", "erik-jones", "austin-dillon", "aj-allmendinger", "alex-bowman", "zane-smith", "ricky-stenhouse-jr", "riley-herbst", "noah-gragson", "cole-custer", "connor-zilisch", "ty-dillon", "cody-ware", "austin-hill", "corey-heim", "jesse-love"],
+   "size": 16,
+   "endAt": "2027-11-15T00:00:00Z",
+   "season": true,
+   "counts": "the final drivers' standings"
+  },
+  {
+   "id": "daytona500",
+   "group": "race",
+   "title": "Which brand wins the Daytona 500?",
+   "short": "Daytona 500",
+   "board": "DAYTONA500",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-02-21T19:30:00Z",
+   "opens": "the green flag drops",
+   "last": "Toyota",
+   "source": {
+    "type": "wikiRace",
+    "page": "2027_Daytona_500"
+   },
+   "options": ["chevrolet", "toyota", "ford", "dodge"],
+   "crews": {
+    "chevrolet": ["Kyle Larson, Hendrick Motorsports", "William Byron, Hendrick Motorsports", "Chase Elliott, Hendrick Motorsports", "Daniel Suárez, Spire Motorsports", "Carson Hocevar, Spire Motorsports", "Shane van Gisbergen, Trackhouse Racing"],
+    "toyota": ["Christopher Bell, Joe Gibbs Racing", "Denny Hamlin, Joe Gibbs Racing", "Tyler Reddick, 23XI Racing", "Chase Briscoe, Joe Gibbs Racing", "Ty Gibbs, Joe Gibbs Racing", "Bubba Wallace, 23XI Racing"],
+    "ford": ["Ryan Blaney, Team Penske", "Joey Logano, Team Penske", "Austin Cindric, Team Penske", "Ryan Preece, RFK Racing", "Chris Buescher, RFK Racing", "Todd Gilliland, Front Row Motorsports"],
+    "dodge": ["AJ Allmendinger, Kaulig Racing", "Ty Dillon, Kaulig Racing"]
+   },
+   "car": "stock",
+   "endAt": "2027-02-22T00:00:00Z",
+   "counts": "the winning car's brand"
+  },
+  {
+   "id": "supercars",
+   "group": "title",
+   "title": "Which brand wins the Supercars Championship?",
+   "short": "Supercars title",
+   "board": "SUPERCARS",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-02-26T00:00:00Z",
+   "opens": "the opening weekend in Sydney starts",
+   "last": "Ford",
+   "source": {
+    "type": "wikiStandings",
+    "page": "2027_Supercars_Championship",
+    "heading": "Constructors|Manufacturers"
+   },
+   "options": ["ford", "toyota", "chevrolet"],
+   "crews": {
+    "ford": ["Broc Feeney, Triple Eight", "Will Brown, Triple Eight", "Brodie Kostecki, Dick Johnson Racing", "Matt Payne, Grove Racing", "Cam Waters, Tickford Racing", "Kai Allen, Grove Racing"],
+    "chevrolet": ["Anton De Pasquale, Team 18", "Harri Jones, Team 18", "Zach Bates, Matt Stone Racing", "Jack Le Brocq, Matt Stone Racing", "Jayden Ojeda, PremiAir Racing", "Cooper Murray, PremiAir Racing"],
+    "toyota": ["Chaz Mostert, Walkinshaw TWG", "Ryan Wood, Walkinshaw TWG", "Andre Heimgartner, Brad Jones Racing", "Cameron Hill, Brad Jones Racing", "Macauley Jones, Brad Jones Racing"]
+   },
+   "car": "tourer",
+   "endAt": "2027-11-28T09:00:00Z",
+   "season": true,
+   "counts": "the constructors' standings"
+  },
+  {
+   "id": "f1-drivers",
+   "group": "table",
+   "title": "What order do the F1 drivers finish the season in?",
+   "short": "F1 drivers",
+   "board": "F1 DRIVERS",
+   "type": "order",
+   "kind": "driver",
+   "lockAt": "2027-03-12T09:00:00Z",
+   "opens": "the opening race weekend starts",
+   "last": "Kimi Antonelli",
+   "source": {
+    "type": "f1Drivers",
+    "year": 2027
+   },
+   "options": ["kimi-antonelli", "max-verstappen", "george-russell", "lando-norris", "lewis-hamilton", "charles-leclerc", "oscar-piastri", "isack-hadjar", "liam-lawson", "pierre-gasly", "arvid-lindblad", "franco-colapinto", "oliver-bearman", "gabriel-bortoleto", "nico-hulkenberg", "carlos-sainz", "fernando-alonso", "alexander-albon", "lance-stroll", "valtteri-bottas", "sergio-perez", "rafael-camara"],
+   "endAt": "2027-12-12T16:00:00Z",
+   "season": true,
+   "counts": "the final drivers' standings"
+  },
+  {
+   "id": "f1-teams",
+   "group": "table",
+   "title": "What order do the F1 teams finish the season in?",
+   "short": "F1 constructors",
+   "board": "F1 TEAMS",
+   "type": "order",
+   "kind": "team",
+   "lockAt": "2027-03-12T09:00:00Z",
+   "opens": "the opening race weekend starts",
+   "last": "Mercedes",
+   "source": {
+    "type": "f1Teams",
+    "year": 2027
+   },
+   "options": ["mercedes", "ferrari", "red-bull", "mclaren", "racing-bulls", "alpine", "haas", "audi", "williams", "aston-martin", "cadillac"],
+   "double": true,
+   "endAt": "2027-12-12T16:00:00Z",
+   "season": true,
+   "counts": "the final constructors' standings"
+  },
+  {
+   "id": "wec",
+   "group": "title",
+   "title": "Which brand wins the World Endurance Championship?",
+   "short": "WEC title",
+   "board": "WEC TITLE",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-03-27T08:00:00Z",
+   "opens": "race day begins in Qatar",
+   "last": "Toyota",
+   "source": {
+    "type": "wikiStandings",
+    "page": "2027_FIA_World_Endurance_Championship",
+    "heading": "Hypercar.*Manufacturers"
+   },
+   "options": ["toyota", "ferrari", "bmw", "cadillac", "mclaren", "ford", "aston-martin", "genesis"],
+   "crews": {
+    "toyota": ["Kamui Kobayashi, Toyota Racing", "Sébastien Buemi, Toyota Racing", "Brendon Hartley, Toyota Racing", "Kévin Estre, Toyota Racing", "Nyck de Vries, Toyota Racing", "Ryō Hirakawa, Toyota Racing"],
+    "ferrari": ["Antonio Giovinazzi, Ferrari AF Corse", "Alessandro Pier Guidi, Ferrari AF Corse", "Nicklas Nielsen, Ferrari AF Corse", "Yifei Ye, AF Corse", "Phil Hanson, AF Corse"],
+    "bmw": ["Raffaele Marciello, BMW Team WRT", "Dries Vanthoor, BMW Team WRT", "Kevin Magnussen, BMW Team WRT", "Sheldon van der Linde, BMW Team WRT", "René Rast, BMW Team WRT", "Robin Frijns, BMW Team WRT"],
+    "cadillac": ["Jack Aitken, Cadillac Jota", "Earl Bamber, Cadillac Jota", "António Félix da Costa, Cadillac Jota", "Norman Nato, Cadillac Jota", "Will Stevens, Cadillac Jota", "Ricky Taylor, Cadillac Jota"],
+    "mclaren": ["Alex Lynn, McLaren United", "Laurens Vanthoor, McLaren United", "Mikkel Jensen, McLaren United", "Malthe Jakobsen, McLaren United", "Grégoire Saucy, McLaren United", "Leonardo Fornaroli, McLaren United"],
+    "ford": ["Logan Sargeant, Ford Racing", "Tom Blomqvist, Ford Racing", "Matt Campbell, Ford Racing", "Nick Yelloly, Ford Racing", "Mike Rockenfeller, Ford Racing", "Sebastian Priaulx, Ford Racing"],
+    "aston-martin": ["Harry Tincknell, Aston Martin THOR", "Marco Sørensen, Aston Martin THOR", "Victor Martins, Aston Martin THOR"],
+    "genesis": ["André Lotterer, Genesis Magma", "Pipo Derani, Genesis Magma", "Mathieu Jaminet, Genesis Magma", "Daniel Juncadella, Genesis Magma", "Paul-Loup Chatin, Genesis Magma", "Mathys Jaubert, Genesis Magma"]
+   },
+   "car": "proto",
+   "endAt": "2027-11-06T20:00:00Z",
+   "season": true,
+   "counts": "the Hypercar manufacturers' title"
+  },
+  {
+   "id": "nurburgring24",
+   "group": "race",
+   "title": "Which brand wins the Nürburgring 24?",
+   "short": "Nürburgring 24",
+   "board": "NURB 24",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-05-29T13:00:00Z",
+   "opens": "the race starts",
+   "last": "Mercedes-AMG",
+   "source": {
+    "type": "wikiRace",
+    "page": "2027_24_Hours_of_Nürburgring"
+   },
+   "options": ["mercedes", "porsche", "bmw", "audi", "ferrari", "aston-martin", "lamborghini", "mclaren", "ford", "toyota", "other"],
+   "car": "gt",
+   "endAt": "2027-05-30T13:15:00Z",
+   "counts": "the overall winner"
+  },
+  {
+   "id": "indy500",
+   "group": "race",
+   "title": "Which driver wins the Indy 500?",
+   "short": "Indy 500",
+   "board": "INDY 500",
+   "type": "one",
+   "kind": "driver",
+   "lockAt": "2027-05-30T16:30:00Z",
+   "opens": "the green flag drops",
+   "last": "Felix Rosenqvist",
+   "source": {
+    "type": "wikiRace",
+    "page": "2027_Indianapolis_500",
+    "want": "driver"
+   },
+   "options": ["felix-rosenqvist", "alex-palou", "david-malukas", "pato-oward", "kyle-kirkwood", "josef-newgarden", "scott-mclaughlin", "scott-dixon", "christian-lundgaard", "will-power", "marcus-ericsson", "alexander-rossi", "christian-rasmussen", "marcus-armstrong", "mick-schumacher", "colton-herta", "takuma-sato", "conor-daly", "ryan-hunter-reay", "graham-rahal", "louis-foster", "kyffin-simpson", "rinus-veekay", "nolan-siegel", "dennis-hauger", "josh-pierson", "alex-dunne", "nikita-johnson", "other-driver"],
+   "endAt": "2027-05-30T20:30:00Z",
+   "counts": "the race winner"
+  },
+  {
+   "id": "monaco",
+   "group": "race",
+   "title": "Which driver wins the Monaco Grand Prix?",
+   "short": "Monaco GP",
+   "board": "MONACO",
+   "type": "one",
+   "kind": "driver",
+   "lockAt": "2027-06-04T09:00:00Z",
+   "opens": "the Monaco race weekend starts",
+   "last": "Kimi Antonelli",
+   "source": {
+    "type": "f1Race",
+    "year": 2027,
+    "circuit": "monaco"
+   },
+   "options": ["kimi-antonelli", "max-verstappen", "george-russell", "lando-norris", "lewis-hamilton", "charles-leclerc", "oscar-piastri", "isack-hadjar", "liam-lawson", "pierre-gasly", "arvid-lindblad", "franco-colapinto", "oliver-bearman", "gabriel-bortoleto", "nico-hulkenberg", "carlos-sainz", "fernando-alonso", "alexander-albon", "lance-stroll", "valtteri-bottas", "sergio-perez", "rafael-camara", "other-driver"],
+   "endAt": "2027-06-06T15:30:00Z",
+   "counts": "the winner of Sunday’s Grand Prix, not the sprint"
+  },
+  {
+   "id": "lemans24",
+   "group": "race",
+   "title": "Which brand wins the Le Mans 24?",
+   "short": "Le Mans 24",
+   "board": "LE MANS 24",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-06-12T14:00:00Z",
+   "opens": "the race starts",
+   "last": "Toyota",
+   "source": {
+    "type": "wikiRace",
+    "page": "2027_24_Hours_of_Le_Mans"
+   },
+   "options": ["toyota", "ferrari", "bmw", "cadillac", "mclaren", "ford", "aston-martin", "genesis"],
+   "crews": {
+    "toyota": ["Kamui Kobayashi, Toyota Racing", "Sébastien Buemi, Toyota Racing", "Brendon Hartley, Toyota Racing", "Kévin Estre, Toyota Racing", "Nyck de Vries, Toyota Racing", "Ryō Hirakawa, Toyota Racing"],
+    "ferrari": ["Antonio Giovinazzi, Ferrari AF Corse", "Alessandro Pier Guidi, Ferrari AF Corse", "Nicklas Nielsen, Ferrari AF Corse", "Yifei Ye, AF Corse", "Phil Hanson, AF Corse"],
+    "bmw": ["Raffaele Marciello, BMW Team WRT", "Dries Vanthoor, BMW Team WRT", "Kevin Magnussen, BMW Team WRT", "Sheldon van der Linde, BMW Team WRT", "René Rast, BMW Team WRT", "Robin Frijns, BMW Team WRT"],
+    "cadillac": ["Jack Aitken, Cadillac Jota", "Earl Bamber, Cadillac Jota", "António Félix da Costa, Cadillac Jota", "Norman Nato, Cadillac Jota", "Will Stevens, Cadillac Jota", "Ricky Taylor, Cadillac Jota"],
+    "mclaren": ["Alex Lynn, McLaren United", "Laurens Vanthoor, McLaren United", "Mikkel Jensen, McLaren United", "Malthe Jakobsen, McLaren United", "Grégoire Saucy, McLaren United", "Leonardo Fornaroli, McLaren United"],
+    "ford": ["Logan Sargeant, Ford Racing", "Tom Blomqvist, Ford Racing", "Matt Campbell, Ford Racing", "Nick Yelloly, Ford Racing", "Mike Rockenfeller, Ford Racing", "Sebastian Priaulx, Ford Racing"],
+    "aston-martin": ["Harry Tincknell, Aston Martin THOR", "Marco Sørensen, Aston Martin THOR", "Victor Martins, Aston Martin THOR"],
+    "genesis": ["André Lotterer, Genesis Magma", "Pipo Derani, Genesis Magma", "Mathieu Jaminet, Genesis Magma", "Daniel Juncadella, Genesis Magma", "Paul-Loup Chatin, Genesis Magma", "Mathys Jaubert, Genesis Magma"]
+   },
+   "car": "proto",
+   "endAt": "2027-06-13T14:10:00Z",
+   "counts": "the overall winner"
+  },
+  {
+   "id": "spa24",
+   "group": "race",
+   "title": "Which brand wins the Spa 24?",
+   "short": "Spa 24",
+   "board": "SPA 24",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-06-26T14:00:00Z",
+   "opens": "the race starts",
+   "last": "Porsche",
+   "source": {
+    "type": "wikiRace",
+    "page": "2027_24_Hours_of_Spa"
+   },
+   "options": ["porsche", "mercedes", "bmw", "ferrari", "aston-martin", "mclaren", "audi", "lamborghini", "ford", "chevrolet", "toyota", "other"],
+   "car": "gt",
+   "endAt": "2027-06-27T14:45:00Z",
+   "counts": "the overall winner"
+  },
+  {
+   "id": "bathurst",
+   "group": "race",
+   "title": "Which brand wins the Bathurst 1000?",
+   "short": "Bathurst 1000",
+   "board": "BATHURST",
+   "type": "one",
+   "kind": "brand",
+   "lockAt": "2027-10-10T00:00:00Z",
+   "opens": "the race starts",
+   "last": "Ford",
+   "source": {
+    "type": "wikiRace",
+    "page": "2027_Bathurst_1000"
+   },
+   "options": ["ford", "toyota", "chevrolet"],
+   "crews": {
+    "ford": ["Broc Feeney, Triple Eight", "Will Brown, Triple Eight", "Brodie Kostecki, Dick Johnson Racing", "Matt Payne, Grove Racing", "Cam Waters, Tickford Racing", "Kai Allen, Grove Racing"],
+    "chevrolet": ["Anton De Pasquale, Team 18", "Harri Jones, Team 18", "Zach Bates, Matt Stone Racing", "Jack Le Brocq, Matt Stone Racing", "Jayden Ojeda, PremiAir Racing", "Cooper Murray, PremiAir Racing"],
+    "toyota": ["Chaz Mostert, Walkinshaw TWG", "Ryan Wood, Walkinshaw TWG", "Andre Heimgartner, Brad Jones Racing", "Cameron Hill, Brad Jones Racing", "Macauley Jones, Brad Jones Racing"]
+   },
+   "car": "tourer",
+   "endAt": "2027-10-10T07:30:00Z",
+   "counts": "the winning car's brand"
+  }
+ ],
+ "drivers": {
+  "felix-rosenqvist": {
+   "name": "Felix Rosenqvist",
+   "team": "Arrow McLaren",
+   "num": "7",
+   "c1": "#FF7A00",
+   "c2": "#FFFFFF"
+  },
+  "alex-palou": {
+   "name": "Álex Palou",
+   "team": "Chip Ganassi Racing",
+   "num": "10",
+   "c1": "#E8B400",
+   "c2": "#D22630"
+  },
+  "david-malukas": {
+   "name": "David Malukas",
+   "team": "Team Penske",
+   "num": "12",
+   "c1": "#C8102E",
+   "c2": "#FFFFFF"
+  },
+  "pato-oward": {
+   "name": "Pato O'Ward",
+   "team": "Arrow McLaren",
+   "num": "5",
+   "c1": "#FF7A00",
+   "c2": "#14161A"
+  },
+  "kyle-kirkwood": {
+   "name": "Kyle Kirkwood",
+   "team": "Andretti Global",
+   "num": "27",
+   "c1": "#D9001F",
+   "c2": "#FFFFFF"
+  },
+  "josef-newgarden": {
+   "name": "Josef Newgarden",
+   "team": "Team Penske",
+   "num": "2",
+   "c1": "#0033A0",
+   "c2": "#FFFFFF"
+  },
+  "scott-mclaughlin": {
+   "name": "Scott McLaughlin",
+   "team": "Team Penske",
+   "num": "3",
+   "c1": "#E3B900",
+   "c2": "#E4002B"
+  },
+  "scott-dixon": {
+   "name": "Scott Dixon",
+   "team": "Arrow McLaren",
+   "num": "6",
+   "c1": "#FF7A00",
+   "c2": "#1E90D6"
+  },
+  "christian-lundgaard": {
+   "name": "Christian Lundgaard",
+   "team": "Chip Ganassi Racing",
+   "num": "9",
+   "c1": "#EE7600",
+   "c2": "#FFFFFF"
+  },
+  "will-power": {
+   "name": "Will Power",
+   "team": "Andretti Global",
+   "num": "26",
+   "c1": "#D99A00",
+   "c2": "#1D1D1D"
+  },
+  "marcus-ericsson": {
+   "name": "Marcus Ericsson",
+   "team": "Andretti Global",
+   "num": "28",
+   "c1": "#008FC7",
+   "c2": "#FFFFFF"
+  },
+  "alexander-rossi": {
+   "name": "Alexander Rossi",
+   "team": "Ed Carpenter Racing",
+   "num": "20",
+   "c1": "#25282D",
+   "c2": "#E4002B"
+  },
+  "christian-rasmussen": {
+   "name": "Christian Rasmussen",
+   "team": "Ed Carpenter Racing",
+   "num": "21",
+   "c1": "#00743A",
+   "c2": "#1D1D1D"
+  },
+  "marcus-armstrong": {
+   "name": "Marcus Armstrong",
+   "team": "Meyer Shank Racing",
+   "num": "60",
+   "c1": "#D11B70",
+   "c2": "#1D1D1D"
+  },
+  "mick-schumacher": {
+   "name": "Mick Schumacher",
+   "team": "Meyer Shank Racing",
+   "num": "66",
+   "c1": "#1B3D6D",
+   "c2": "#E31C79"
+  },
+  "colton-herta": {
+   "name": "Colton Herta",
+   "team": "Team Penske",
+   "num": "22",
+   "c1": "#E3B900",
+   "c2": "#1D1D1D"
+  },
+  "takuma-sato": {
+   "name": "Takuma Sato",
+   "team": "Dreyer & Reinbold Racing",
+   "num": "23",
+   "c1": "#C8102E",
+   "c2": "#FFFFFF"
+  },
+  "conor-daly": {
+   "name": "Conor Daly",
+   "team": "Dreyer & Reinbold Racing",
+   "num": "24",
+   "c1": "#25282D",
+   "c2": "#F5B335"
+  },
+  "ryan-hunter-reay": {
+   "name": "Ryan Hunter-Reay",
+   "team": "Arrow McLaren",
+   "num": "31",
+   "c1": "#FF7A00",
+   "c2": "#D22630"
+  },
+  "graham-rahal": {
+   "name": "Graham Rahal",
+   "team": "Rahal Letterman Lanigan",
+   "num": "15",
+   "c1": "#0033A0",
+   "c2": "#FFFFFF"
+  },
+  "louis-foster": {
+   "name": "Louis Foster",
+   "team": "Rahal Letterman Lanigan",
+   "num": "45",
+   "c1": "#7A0019",
+   "c2": "#FFFFFF"
+  },
+  "kyffin-simpson": {
+   "name": "Kyffin Simpson",
+   "team": "Chip Ganassi Racing",
+   "num": "8",
+   "c1": "#0057B8",
+   "c2": "#FFFFFF"
+  },
+  "rinus-veekay": {
+   "name": "Rinus VeeKay",
+   "team": "Hollinger Motorsport",
+   "num": "76",
+   "c1": "#3F9C35",
+   "c2": "#1D1D1D"
+  },
+  "nolan-siegel": {
+   "name": "Nolan Siegel",
+   "team": "Hollinger Motorsport",
+   "num": "77",
+   "c1": "#3F9C35",
+   "c2": "#FFFFFF"
+  },
+  "dennis-hauger": {
+   "name": "Dennis Hauger",
+   "team": "A. J. Foyt Enterprises",
+   "num": "14",
+   "c1": "#A6192E",
+   "c2": "#1D1D1D"
+  },
+  "josh-pierson": {
+   "name": "Josh Pierson",
+   "team": "A. J. Foyt Enterprises",
+   "num": "4",
+   "c1": "#A6192E",
+   "c2": "#FFFFFF"
+  },
+  "alex-dunne": {
+   "name": "Alex Dunne",
+   "team": "Dale Coyne Racing",
+   "num": "18",
+   "c1": "#00743A",
+   "c2": "#FFFFFF"
+  },
+  "nikita-johnson": {
+   "name": "Nikita Johnson",
+   "team": "Dale Coyne Racing",
+   "num": "19",
+   "c1": "#D22630",
+   "c2": "#FFFFFF"
+  },
+  "kyle-larson": {
+   "name": "Kyle Larson",
+   "team": "Hendrick Motorsports",
+   "num": "5",
+   "c1": "#0B3E91",
+   "c2": "#E31B23",
+   "brand": "chevrolet"
+  },
+  "christopher-bell": {
+   "name": "Christopher Bell",
+   "team": "Joe Gibbs Racing",
+   "num": "20",
+   "c1": "#E8B400",
+   "c2": "#1D1D1D",
+   "brand": "toyota"
+  },
+  "denny-hamlin": {
+   "name": "Denny Hamlin",
+   "team": "Joe Gibbs Racing",
+   "num": "11",
+   "c1": "#4D148C",
+   "c2": "#FF6600",
+   "brand": "toyota"
+  },
+  "ryan-blaney": {
+   "name": "Ryan Blaney",
+   "team": "Team Penske",
+   "num": "12",
+   "c1": "#E3B900",
+   "c2": "#1D1D1D",
+   "brand": "ford"
+  },
+  "tyler-reddick": {
+   "name": "Tyler Reddick",
+   "team": "23XI Racing",
+   "num": "45",
+   "c1": "#25282D",
+   "c2": "#E4002B",
+   "brand": "toyota"
+  },
+  "chase-briscoe": {
+   "name": "Chase Briscoe",
+   "team": "Joe Gibbs Racing",
+   "num": "19",
+   "c1": "#EE7600",
+   "c2": "#1D1D1D",
+   "brand": "toyota"
+  },
+  "joey-logano": {
+   "name": "Joey Logano",
+   "team": "Team Penske",
+   "num": "22",
+   "c1": "#E3B900",
+   "c2": "#D22630",
+   "brand": "ford"
+  },
+  "william-byron": {
+   "name": "William Byron",
+   "team": "Hendrick Motorsports",
+   "num": "24",
+   "c1": "#C8102E",
+   "c2": "#FFD100",
+   "brand": "chevrolet"
+  },
+  "ty-gibbs": {
+   "name": "Ty Gibbs",
+   "team": "Joe Gibbs Racing",
+   "num": "54",
+   "c1": "#2F3237",
+   "c2": "#41B6E6",
+   "brand": "toyota"
+  },
+  "austin-cindric": {
+   "name": "Austin Cindric",
+   "team": "Team Penske",
+   "num": "2",
+   "c1": "#D22630",
+   "c2": "#F5F5F5",
+   "brand": "ford"
+  },
+  "bubba-wallace": {
+   "name": "Bubba Wallace",
+   "team": "23XI Racing",
+   "num": "23",
+   "c1": "#D50032",
+   "c2": "#1D1D1D",
+   "brand": "toyota"
+  },
+  "chase-elliott": {
+   "name": "Chase Elliott",
+   "team": "Hendrick Motorsports",
+   "num": "9",
+   "c1": "#0B5FB0",
+   "c2": "#F5F5F5",
+   "brand": "chevrolet"
+  },
+  "daniel-suarez": {
+   "name": "Daniel Suárez",
+   "team": "Spire Motorsports",
+   "num": "7",
+   "c1": "#00843D",
+   "c2": "#FFFFFF",
+   "brand": "chevrolet"
+  },
+  "carson-hocevar": {
+   "name": "Carson Hocevar",
+   "team": "Spire Motorsports",
+   "num": "77",
+   "c1": "#EFB000",
+   "c2": "#1D1D1D",
+   "brand": "chevrolet"
+  },
+  "ryan-preece": {
+   "name": "Ryan Preece",
+   "team": "RFK Racing",
+   "num": "6",
+   "c1": "#C8102E",
+   "c2": "#0C2340",
+   "brand": "ford"
+  },
+  "chris-buescher": {
+   "name": "Chris Buescher",
+   "team": "RFK Racing",
+   "num": "17",
+   "c1": "#0C2340",
+   "c2": "#C8102E",
+   "brand": "ford"
+  },
+  "shane-van-gisbergen": {
+   "name": "Shane van Gisbergen",
+   "team": "Trackhouse Racing",
+   "num": "97",
+   "c1": "#0033A0",
+   "c2": "#E4002B",
+   "brand": "chevrolet"
+  },
+  "ross-chastain": {
+   "name": "Ross Chastain",
+   "team": "Trackhouse Racing",
+   "num": "1",
+   "c1": "#D22630",
+   "c2": "#FFFFFF",
+   "brand": "chevrolet"
+  },
+  "michael-mcdowell": {
+   "name": "Michael McDowell",
+   "team": "Spire Motorsports",
+   "num": "71",
+   "c1": "#0057B8",
+   "c2": "#FF6A13",
+   "brand": "chevrolet"
+  },
+  "todd-gilliland": {
+   "name": "Todd Gilliland",
+   "team": "Front Row Motorsports",
+   "num": "34",
+   "c1": "#E0A800",
+   "c2": "#D22630",
+   "brand": "ford"
+  },
+  "josh-berry": {
+   "name": "Josh Berry",
+   "team": "Legacy Motor Club",
+   "num": "42",
+   "c1": "#008C95",
+   "c2": "#1D1D1D",
+   "brand": "toyota"
+  },
+  "erik-jones": {
+   "name": "Erik Jones",
+   "team": "Legacy Motor Club",
+   "num": "43",
+   "c1": "#2A9FD0",
+   "c2": "#D22630",
+   "brand": "toyota"
+  },
+  "austin-dillon": {
+   "name": "Austin Dillon",
+   "team": "Richard Childress Racing",
+   "num": "3",
+   "c1": "#24262A",
+   "c2": "#F2F2F2",
+   "brand": "chevrolet"
+  },
+  "aj-allmendinger": {
+   "name": "AJ Allmendinger",
+   "team": "Kaulig Racing",
+   "num": "16",
+   "c1": "#8A1538",
+   "c2": "#F4B223",
+   "brand": "dodge"
+  },
+  "alex-bowman": {
+   "name": "Alex Bowman",
+   "team": "Hendrick Motorsports",
+   "num": "48",
+   "c1": "#5B2D90",
+   "c2": "#FFFFFF",
+   "brand": "chevrolet"
+  },
+  "zane-smith": {
+   "name": "Zane Smith",
+   "team": "Front Row Motorsports",
+   "num": "38",
+   "c1": "#003A70",
+   "c2": "#B9C0C7",
+   "brand": "ford"
+  },
+  "ricky-stenhouse-jr": {
+   "name": "Ricky Stenhouse Jr.",
+   "team": "Hyak Motorsports",
+   "num": "47",
+   "c1": "#D71920",
+   "c2": "#FFC72C",
+   "brand": "chevrolet"
+  },
+  "riley-herbst": {
+   "name": "Riley Herbst",
+   "team": "Legacy Motor Club",
+   "num": "84",
+   "c1": "#1E3A5F",
+   "c2": "#41B6E6",
+   "brand": "toyota"
+  },
+  "noah-gragson": {
+   "name": "Noah Gragson",
+   "team": "Front Row Motorsports",
+   "num": "4",
+   "c1": "#00558C",
+   "c2": "#F5B335",
+   "brand": "ford"
+  },
+  "cole-custer": {
+   "name": "Cole Custer",
+   "team": "Haas Factory Team",
+   "num": "41",
+   "c1": "#B3122A",
+   "c2": "#1D1D1D",
+   "brand": "chevrolet"
+  },
+  "connor-zilisch": {
+   "name": "Connor Zilisch",
+   "team": "Trackhouse Racing",
+   "num": "88",
+   "c1": "#D9001F",
+   "c2": "#0C2340",
+   "brand": "chevrolet"
+  },
+  "ty-dillon": {
+   "name": "Ty Dillon",
+   "team": "Kaulig Racing",
+   "num": "10",
+   "c1": "#8A1538",
+   "c2": "#FFFFFF",
+   "brand": "dodge"
+  },
+  "cody-ware": {
+   "name": "Cody Ware",
+   "team": "Rick Ware Racing",
+   "num": "51",
+   "c1": "#003DA5",
+   "c2": "#E4002B",
+   "brand": "chevrolet"
+  },
+  "austin-hill": {
+   "name": "Austin Hill",
+   "team": "Richard Childress Racing",
+   "num": "33",
+   "c1": "#0A7A3B",
+   "c2": "#FFFFFF",
+   "brand": "chevrolet"
+  },
+  "corey-heim": {
+   "name": "Corey Heim",
+   "team": "23XI Racing",
+   "num": "67",
+   "c1": "#005EB8",
+   "c2": "#FFFFFF",
+   "brand": "toyota"
+  },
+  "jesse-love": {
+   "name": "Jesse Love",
+   "team": "Wood Brothers Racing",
+   "num": "21",
+   "c1": "#B31B1B",
+   "c2": "#FFFFFF",
+   "brand": "ford"
+  },
+  "kimi-antonelli": {
+   "name": "Kimi Antonelli",
+   "team": "Mercedes",
+   "num": "12",
+   "c1": "#00A79B",
+   "c2": "#101820"
+  },
+  "max-verstappen": {
+   "name": "Max Verstappen",
+   "team": "Red Bull Racing",
+   "num": "3",
+   "c1": "#16264F",
+   "c2": "#FFC906"
+  },
+  "george-russell": {
+   "name": "George Russell",
+   "team": "Mercedes",
+   "num": "63",
+   "c1": "#00A79B",
+   "c2": "#D9E2E4"
+  },
+  "lando-norris": {
+   "name": "Lando Norris",
+   "team": "McLaren",
+   "num": "4",
+   "c1": "#FF8000",
+   "c2": "#14161A"
+  },
+  "lewis-hamilton": {
+   "name": "Lewis Hamilton",
+   "team": "Ferrari",
+   "num": "44",
+   "c1": "#D40019",
+   "c2": "#FFD400"
+  },
+  "charles-leclerc": {
+   "name": "Charles Leclerc",
+   "team": "Ferrari",
+   "num": "16",
+   "c1": "#D40019",
+   "c2": "#FFFFFF"
+  },
+  "oscar-piastri": {
+   "name": "Oscar Piastri",
+   "team": "McLaren",
+   "num": "81",
+   "c1": "#FF8000",
+   "c2": "#2C6BFF"
+  },
+  "isack-hadjar": {
+   "name": "Isack Hadjar",
+   "team": "Red Bull Racing",
+   "num": "6",
+   "c1": "#16264F",
+   "c2": "#E4002B"
+  },
+  "liam-lawson": {
+   "name": "Liam Lawson",
+   "team": "Racing Bulls",
+   "num": "30",
+   "c1": "#2348D8",
+   "c2": "#FFFFFF"
+  },
+  "pierre-gasly": {
+   "name": "Pierre Gasly",
+   "team": "Alpine",
+   "num": "10",
+   "c1": "#1673D9",
+   "c2": "#FF87BC"
+  },
+  "arvid-lindblad": {
+   "name": "Arvid Lindblad",
+   "team": "Racing Bulls",
+   "num": "41",
+   "c1": "#2348D8",
+   "c2": "#E8303F"
+  },
+  "franco-colapinto": {
+   "name": "Franco Colapinto",
+   "team": "Alpine",
+   "num": "43",
+   "c1": "#1673D9",
+   "c2": "#A8DDF5"
+  },
+  "oliver-bearman": {
+   "name": "Oliver Bearman",
+   "team": "Haas",
+   "num": "87",
+   "c1": "#E6002B",
+   "c2": "#FFFFFF"
+  },
+  "gabriel-bortoleto": {
+   "name": "Gabriel Bortoleto",
+   "team": "Audi",
+   "num": "5",
+   "c1": "#43474D",
+   "c2": "#F50537"
+  },
+  "nico-hulkenberg": {
+   "name": "Nico Hülkenberg",
+   "team": "Audi",
+   "num": "27",
+   "c1": "#43474D",
+   "c2": "#D8DBDE"
+  },
+  "carlos-sainz": {
+   "name": "Carlos Sainz",
+   "team": "Williams",
+   "num": "55",
+   "c1": "#0B45C9",
+   "c2": "#F4F6FA"
+  },
+  "fernando-alonso": {
+   "name": "Fernando Alonso",
+   "team": "Aston Martin",
+   "num": "14",
+   "c1": "#00594F",
+   "c2": "#CEDC00"
+  },
+  "alexander-albon": {
+   "name": "Alexander Albon",
+   "team": "Williams",
+   "num": "23",
+   "c1": "#0B45C9",
+   "c2": "#4FC3F7"
+  },
+  "lance-stroll": {
+   "name": "Lance Stroll",
+   "team": "Aston Martin",
+   "num": "18",
+   "c1": "#00594F",
+   "c2": "#FFFFFF"
+  },
+  "valtteri-bottas": {
+   "name": "Valtteri Bottas",
+   "team": "Cadillac",
+   "num": "77",
+   "c1": "#26282C",
+   "c2": "#9CC7E8"
+  },
+  "sergio-perez": {
+   "name": "Sergio Pérez",
+   "team": "Cadillac",
+   "num": "11",
+   "c1": "#26282C",
+   "c2": "#D7B65D"
+  },
+  "rafael-camara": {
+   "name": "Rafael Câmara",
+   "team": "Haas",
+   "num": "50",
+   "c1": "#E6002B",
+   "c2": "#1B1D21"
+  },
+  "other-driver": {
+   "name": "Any other driver",
+   "team": "Someone not listed here",
+   "num": "?",
+   "c1": "#6A7685",
+   "c2": "#D5DCE4"
+  }
+ },
+ "teams": {
+  "mercedes": {
+   "name": "Mercedes",
+   "c1": "#00A79B",
+   "c2": "#101820",
+   "drivers": ["kimi-antonelli", "george-russell"]
+  },
+  "ferrari": {
+   "name": "Ferrari",
+   "c1": "#D40019",
+   "c2": "#FFD400",
+   "drivers": ["lewis-hamilton", "charles-leclerc"]
+  },
+  "red-bull": {
+   "name": "Red Bull Racing",
+   "c1": "#16264F",
+   "c2": "#FFC906",
+   "drivers": ["max-verstappen", "isack-hadjar"]
+  },
+  "mclaren": {
+   "name": "McLaren",
+   "c1": "#FF8000",
+   "c2": "#14161A",
+   "drivers": ["lando-norris", "oscar-piastri"]
+  },
+  "racing-bulls": {
+   "name": "Racing Bulls",
+   "c1": "#2348D8",
+   "c2": "#FFFFFF",
+   "drivers": ["liam-lawson", "arvid-lindblad"]
+  },
+  "alpine": {
+   "name": "Alpine",
+   "c1": "#1673D9",
+   "c2": "#FF87BC",
+   "drivers": ["pierre-gasly", "franco-colapinto"]
+  },
+  "haas": {
+   "name": "Haas",
+   "c1": "#E6002B",
+   "c2": "#FFFFFF",
+   "drivers": ["oliver-bearman", "rafael-camara"]
+  },
+  "audi": {
+   "name": "Audi",
+   "c1": "#43474D",
+   "c2": "#F50537",
+   "drivers": ["gabriel-bortoleto", "nico-hulkenberg"]
+  },
+  "williams": {
+   "name": "Williams",
+   "c1": "#0B45C9",
+   "c2": "#4FC3F7",
+   "drivers": ["carlos-sainz", "alexander-albon"]
+  },
+  "aston-martin": {
+   "name": "Aston Martin",
+   "c1": "#00594F",
+   "c2": "#CEDC00",
+   "drivers": ["fernando-alonso", "lance-stroll"]
+  },
+  "cadillac": {
+   "name": "Cadillac",
+   "c1": "#26282C",
+   "c2": "#D7B65D",
+   "drivers": ["valtteri-bottas", "sergio-perez"]
+  }
+ },
+ "brands": {
+  "porsche": {
+   "name": "Porsche",
+   "c1": "#B1121D",
+   "c2": "#F3D9A4",
+   "match": ["porsche"]
+  },
+  "bmw": {
+   "name": "BMW",
+   "c1": "#1C69D4",
+   "c2": "#E22400",
+   "match": ["bmw"]
+  },
+  "mercedes": {
+   "name": "Mercedes-AMG",
+   "c1": "#2E3338",
+   "c2": "#00A79B",
+   "match": ["mercedes"]
+  },
+  "audi": {
+   "name": "Audi",
+   "c1": "#43474D",
+   "c2": "#F50537",
+   "match": ["audi"]
+  },
+  "ferrari": {
+   "name": "Ferrari",
+   "c1": "#D40019",
+   "c2": "#FFD400",
+   "match": ["ferrari"]
+  },
+  "lamborghini": {
+   "name": "Lamborghini",
+   "c1": "#5E8F00",
+   "c2": "#1D1D1D",
+   "match": ["lamborghini"]
+  },
+  "aston-martin": {
+   "name": "Aston Martin",
+   "c1": "#00594F",
+   "c2": "#CEDC00",
+   "match": ["aston"]
+  },
+  "mclaren": {
+   "name": "McLaren",
+   "c1": "#FF7A00",
+   "c2": "#1D1D1D",
+   "match": ["mclaren"]
+  },
+  "ford": {
+   "name": "Ford",
+   "c1": "#0A3D91",
+   "c2": "#FFFFFF",
+   "match": ["ford"]
+  },
+  "chevrolet": {
+   "name": "Chevrolet",
+   "c1": "#D99A00",
+   "c2": "#1D1D1D",
+   "match": ["chevrolet", "corvette", "chevy"]
+  },
+  "toyota": {
+   "name": "Toyota",
+   "c1": "#D9001F",
+   "c2": "#FFFFFF",
+   "match": ["toyota", "gr gt3", "lexus"]
+  },
+  "dodge": {
+   "name": "Dodge",
+   "c1": "#8A1538",
+   "c2": "#D7DADD",
+   "match": ["dodge"]
+  },
+  "cadillac": {
+   "name": "Cadillac",
+   "c1": "#26282C",
+   "c2": "#D7B65D",
+   "match": ["cadillac"]
+  },
+  "genesis": {
+   "name": "Genesis",
+   "c1": "#C4471F",
+   "c2": "#F1E3D3",
+   "match": ["genesis"]
+  },
+  "lancia": {
+   "name": "Lancia",
+   "c1": "#1E4E8C",
+   "c2": "#D9001F",
+   "match": ["lancia"]
+  },
+  "skoda": {
+   "name": "Škoda",
+   "c1": "#0E7A3A",
+   "c2": "#FFFFFF",
+   "match": ["skoda"]
+  },
+  "pro": {
+   "name": "Project Rally One",
+   "c1": "#5B2D90",
+   "c2": "#F5B335",
+   "match": ["project rally", "prospeed"]
+  },
+  "rmc": {
+   "name": "RMC Motorsport",
+   "c1": "#C24A00",
+   "c2": "#1D1D1D",
+   "match": ["rmc", "rally1 spain"]
+  },
+  "other": {
+   "name": "Any other brand",
+   "c1": "#6A7685",
+   "c2": "#D5DCE4",
+   "match": []
+  }
+ }
+}

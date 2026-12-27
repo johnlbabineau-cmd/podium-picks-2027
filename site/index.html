@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Podium Picks 2027</title>
+<meta name="description" content="Call the 2027 F1, NASCAR, IndyCar, endurance and rally seasons against your friends.">
+<meta property="og:title" content="Podium Picks 2027">
+<meta property="og:description" content="Fifteen predictions for the 2027 racing season. Make yours before each one closes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://johnlbabineau-cmd.github.io/podium-picks-2027/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A46C7">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="brand" href="#/">Podium Picks <span>2027</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z"/></svg>Home</a>
+    <a href="#/picks" data-nav="picks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>My picks</a>
+    <a href="#/standings" data-nav="standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h5v7M9 20V5h6v15M15 20v-9h5v9"/></svg>Standings</a>
+    <a href="#/results" data-nav="results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4c4-2 7 2 14 0v10c-7 2-10-2-14 0"/></svg>Results</a>
+  </nav>
+  <a class="who" href="#/me" id="who">Join</a>
+</header>
+<div id="notice"></div>
+<main id="main" tabindex="-1"><p class="loading">Loading the season…</p></main>
+<footer class="foot">
+  <p><a href="#/how">How it works</a> <button type="button" class="linkish" data-act="invite">Invite friends</button></p>
+  <p>Results come from Wikipedia, NASCAR and the Jolpica F1 feed, checked every two hours. A fan project, not connected to any series, team or driver.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<script src="lib/Sortable.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+<noscript><p class="loading">This site needs JavaScript turned on.</p></noscript>
+</body>
+</html>
