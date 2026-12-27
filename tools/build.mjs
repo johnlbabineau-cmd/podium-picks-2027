@@ -22,6 +22,7 @@ const companies = new Set([...Object.entries(season.brands), ...Object.entries(s
 let sharp = null;
 try { sharp = (await import('sharp')).default; } catch { console.log('Pictures will be used at full size.'); }
 
+const shapes = {};
 async function pictures(folder, names, shape, what) {
   const found = {};
   const dir = path.join(site, folder);
@@ -32,7 +33,10 @@ async function pictures(folder, names, shape, what) {
     if (!names.has(id)) { console.log(`::warning::"${folder}/${file}" does not match ${what}, so it was not used.`); continue; }
     let data = fs.readFileSync(path.join(dir, file));
     let type = ext;
-    if (sharp && ext !== '.svg') try { data = await shape(sharp(data).rotate()).webp({ quality: 85 }).toBuffer(); type = '.webp'; } catch (e) { console.log(`::warning::${file}: ${e.message}`); continue; }
+    if (sharp) try {
+      const done = await (await shape(sharp(data, ext === '.svg' ? { density: 220 } : {}).rotate())).webp({ quality: 88 }).toBuffer({ resolveWithObject: true });
+      data = done.data; type = '.webp'; shapes[id] = Math.round((done.info.width / done.info.height) * 100) / 100;
+    } catch (e) { console.log(`::warning::${file}: ${e.message}`); continue; }
     const name = `${id}-${crypto.createHash('sha1').update(data).digest('hex').slice(0, 8)}${type}`;
     fs.mkdirSync(path.join(out, folder), { recursive: true });
     fs.writeFileSync(path.join(out, folder, name), data);
@@ -41,9 +45,16 @@ async function pictures(folder, names, shape, what) {
   console.log(`${Object.keys(found).length} ${folder}.`);
   return found;
 }
+// Cuts the empty space around a logo. A border is added first, so only the background can be cut, never the logo.
+const trimmed = async (s) => {
+  const { data, info } = await s.png().toBuffer({ resolveWithObject: true });
+  const edge = info.channels === 4 ? { r: 0, g: 0, b: 0, alpha: 0 } : '#fff';
+  const framed = await sharp(data).extend({ top: 2, bottom: 2, left: 2, right: 2, background: edge }).png().toBuffer();
+  return sharp(framed).trim().resize(640, 400, { fit: 'inside', withoutEnlargement: true });
+};
 const photos = await pictures('photos', people, (s) => s.resize(480, 480, { fit: 'cover', position: 'top', withoutEnlargement: true }), "a driver's name");
-const logos = await pictures('logos', companies, (s) => s.trim().resize(640, 320, { fit: 'inside', withoutEnlargement: true }), 'a brand or F1 team');
-fs.writeFileSync(path.join(out, 'data/pictures.json'), JSON.stringify({ photos, logos }));
+const logos = await pictures('logos', companies, trimmed, 'a brand or F1 team');
+fs.writeFileSync(path.join(out, 'data/pictures.json'), JSON.stringify({ photos, logos, shapes: Object.fromEntries(Object.keys(logos).filter((k) => shapes[k]).map((k) => [k, shapes[k]])) }));
 
 // Give scripts and styles a fresh address with each version, so nobody is stuck on an old copy.
 const hash = crypto.createHash('sha1');

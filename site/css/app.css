@@ -261,11 +261,13 @@ dialog > * + * { margin-top: 14px; }
 .odds { max-width: 80ch; }
 
 /* Logos: always on a white plate, because most are drawn for one */
-.logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: #fff; border-radius: 4px; overflow: hidden; }
-.logo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.logo { display: grid; place-items: center; container-type: size; background: #fff; border-radius: 4px; overflow: hidden; }
+.logo img { display: block; width: min(100cqw, 100cqh * var(--r), 94cqh * var(--s)); height: auto; }
+.logo.any { color: #5b6b80; font: 800 64px/1 var(--display); } .plist .logo.any, .votes .logo.any, .row > .logo.any, .res .top3 .logo.any { font-size: 26px; } .res .won .logo.any { font-size: 40px; }
 .brand-card .plate.has-logo { background: #fff; padding: 22px 28px; } .brand-card .plate .logo { height: 96px; }
-.plist .mine .logo { width: 64px; height: 44px; padding: 5px; } .row > .logo { width: 56px; height: 56px; padding: 5px; }
-.votes .logo { width: 74px; height: 50px; padding: 5px; } .res .top3 .logo { width: 40px; height: 40px; padding: 3px; } .res .won .logo { width: 96px; height: 64px; padding: 6px; }
-.plist .mine .logo + .logo { margin-left: -14px; }
+.plist .mine .logo { width: 64px; height: 44px; padding: 5px; } .row > .logo { width: 92px; height: 56px; padding: 7px; }
+.votes .logo { width: 74px; height: 50px; padding: 5px; } .res .top3 .logo { width: 54px; height: 36px; padding: 4px; } .res .won .logo { width: 96px; height: 64px; padding: 6px; }
+.row:has(> .logo) { grid-template-columns: 62px 92px minmax(0, 1fr) auto auto; } .res .top3:has(.logo) li { grid-template-columns: 26px 54px minmax(0, 1fr) auto; } .res .top3 .bust { justify-self: center; }
+.plist .mine .logo + .logo { margin-left: 2px; }
 .carlet { background: var(--car); border-radius: 4px; padding: 3px 4px; }
-@media (max-width: 720px) { .theme { margin: 0 -4px 0 auto; } .row > .logo { width: 48px; height: 48px; } .top { gap: 8px 12px; } }
+@media (max-width: 720px) { .theme { margin: 0 -4px 0 auto; } .row > .logo { width: 66px; height: 46px; padding: 5px; } .row:has(> .logo) { grid-template-columns: 54px 66px minmax(0, 1fr) auto; } .plist .mine:has(.logo + .logo) .logo { width: 44px; height: 34px; padding: 3px; } .top { gap: 8px 12px; } }

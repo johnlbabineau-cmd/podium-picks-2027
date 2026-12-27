@@ -31,10 +31,10 @@ If `backend/Code.gs` changes later, paste the new version over the old one, then
 
 ## Add driver photos and brand logos
 
-Cards show a helmet in team colours until there is a photo, and a drawing of a car until there is a logo.
+Cards show a helmet in team colours until there is a photo. Every brand and F1 team has its logo.
 
 - **Photos** go in [`site/photos`](https://github.com/johnlbabineau-cmd/podium-picks-2027/upload/main/site/photos), named after the driver, for example `Lando Norris.jpg`.
-- **Logos** go in [`site/logos`](https://github.com/johnlbabineau-cmd/podium-picks-2027/upload/main/site/logos), named after the brand, for example `Porsche.png`. The [list of names](site/logos/README.md) is in that folder. PNG with a see-through background, or SVG, looks best.
+- **Logos** go in [`site/logos`](https://github.com/johnlbabineau-cmd/podium-picks-2027/upload/main/site/logos), named after the brand, for example `Porsche.png`. The [list of names](site/logos/README.md) is in that folder. Use just the logo, with no name beside or below it, on a white or see-through background.
 
 Those two links open GitHub's upload page. Drop in as many as you like at once and press **Commit changes**. The site crops, resizes and places them by itself in about two minutes. Use pictures you are allowed to use, because the site is public.
 

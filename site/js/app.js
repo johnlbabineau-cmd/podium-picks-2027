@@ -38,8 +38,15 @@ function bust(name, c1, c2) {
   return `<span class="bust" style="--c1:${c1};--c2:${c2}">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : helmet(name, c1, c2)}</span>`;
 }
 // A brand's logo once one has been added (see the README), and a drawing until then.
-const logo = (id) => state.logos[id] || state.logos[slug((state.season.brands[id] || state.season.teams[id] || { name: id }).name)];
-const badge = (id, drawing) => (logo(id) ? `<span class="logo"><img src="${esc(logo(id))}" alt="" loading="lazy"></span>` : drawing);
+const company = (id) => (state.logos[id] ? id : slug((state.season.brands[id] || state.season.teams[id] || { name: id }).name));
+const logo = (id) => state.logos[company(id)];
+// `--r` is the logo's width divided by its height, so wide logos and tall crests can be drawn about the same size.
+function badge(id, drawing) {
+  if (id === 'other') return '<span class="logo any" aria-hidden="true">?</span>';
+  if (!logo(id)) return drawing;
+  const r = state.shapes[company(id)] || 1.6;
+  return `<span class="logo"><img src="${esc(logo(id))}" alt="" loading="lazy" style="--r:${r};--s:${Math.sqrt(r).toFixed(2)}"></span>`;
+}
 
 /* ---------- Odds ---------- */
 const market = (c) => state.season.odds?.[c.id];
@@ -82,7 +89,7 @@ function brandCard(c, id, { pressed, badge: tag, off } = {}) {
   const crew = (c.crews?.[id] || []).map((x) => x.split(', '));
   const known = Object.values(state.season.drivers);
   return `<button type="button" class="card brand-card${pressed ? ' on' : ''}" data-pick="${esc(id)}" aria-pressed="${!!pressed}" ${off ? 'disabled' : ''} style="--c1:${b.c1};--c2:${b.c2}">
-${tag ? `<span class="badge">${tag}</span>` : ''}<span class="plate${logo(id) ? ' has-logo' : ''}">${badge(id, car(c.car, b.c1, b.c2))}</span>
+${tag ? `<span class="badge">${tag}</span>` : ''}<span class="plate${logo(id) || id === 'other' ? ' has-logo' : ''}">${badge(id, car(c.car, b.c1, b.c2))}</span>
 <span class="body"><span class="line"><h3>${esc(b.name)}</h3>${price(c, id)}</span>${crew.length ? `<ul class="crew">${crew.map(([n, team]) => { const d = known.find((x) => x.name === n && x.brand) || b; return `<li>${bust(n, d.c1, d.c2)}<b>${esc(n)}</b><span>${esc(team)}</span></li>`; }).join('')}</ul>` : `<span class="soft">${id === 'other' ? 'Pick this if you think a brand not shown here wins.' : 'Drivers not announced yet.'}</span>`}</span></button>`;
 }
 
