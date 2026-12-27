@@ -46,7 +46,7 @@ function mine(r) {
 
 export async function load() {
   const saved = local();
-  const [season, results, odds, pictures] = await Promise.all([json('data/season.json', true), json('data/results.json', true).catch(() => ({ cats: {} })), json('data/odds.json', true).catch(() => ({ cats: {} })), json('data/pictures.json').catch(() => ({}))]);
+  const [season, results, odds, pictures] = await Promise.all([json('data/season.json', true), json('data/results.json', true).catch(() => ({ cats: {} })), json('data/odds.json', true).catch(() => ({ cats: {} })), json('data/pictures.json', true).catch(() => ({}))]);
   season.odds = odds.cats || {};
   Object.assign(state, { season, results, photos: pictures.photos || {}, logos: pictures.logos || {}, shapes: pictures.shapes || {} });
   if (example) {
