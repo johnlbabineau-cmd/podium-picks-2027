@@ -12,32 +12,38 @@ const season = JSON.parse(fs.readFileSync(path.join(site, 'data/season.json')));
 export const slug = (s) => s.replace(/ø/g, 'o').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 fs.rmSync(out, { recursive: true, force: true });
-fs.cpSync(site, out, { recursive: true, filter: (f) => !f.includes(`${path.sep}photos${path.sep}`) });
+fs.cpSync(site, out, { recursive: true, filter: (f) => !/[\\/](photos|logos)[\\/]/.test(f) });
 
-// Photos: any picture named after a driver ("Lando Norris.jpg", "lando-norris.png") is used on that driver's card.
-const names = new Set(Object.values(season.drivers).map((d) => slug(d.name)));
-season.categories.forEach((c) => Object.values(c.crews || {}).flat().forEach((n) => names.add(slug(n.split(', ')[0]))));
-const photos = {};
-const unknown = [];
+// Pictures: a photo named after a driver ("Lando Norris.jpg") goes on that driver's cards,
+// and a logo named after a brand or F1 team ("Porsche.png") replaces the drawing of its car.
+const people = new Set(Object.values(season.drivers).map((d) => slug(d.name)));
+season.categories.forEach((c) => Object.values(c.crews || {}).flat().forEach((n) => people.add(slug(n.split(', ')[0]))));
+const companies = new Set([...Object.entries(season.brands), ...Object.entries(season.teams)].flatMap(([id, b]) => [id, slug(b.name)]));
 let sharp = null;
-try { sharp = (await import('sharp')).default; } catch { console.log('Photos will be used at full size.'); }
-const dir = path.join(site, 'photos');
-for (const file of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
-  const ext = path.extname(file).toLowerCase();
-  if (!['.jpg', '.jpeg', '.png', '.webp', '.avif'].includes(ext)) continue;
-  const id = slug(path.basename(file, path.extname(file)));
-  if (!names.has(id)) { unknown.push(file); continue; }
-  let data = fs.readFileSync(path.join(dir, file));
-  let type = ext;
-  if (sharp) try { data = await sharp(data).rotate().resize(480, 480, { fit: 'cover', position: 'top', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer(); type = '.webp'; } catch (e) { console.log(`${file}: ${e.message}`); continue; }
-  const name = `${id}-${crypto.createHash('sha1').update(data).digest('hex').slice(0, 8)}${type}`;
-  fs.mkdirSync(path.join(out, 'photos'), { recursive: true });
-  fs.writeFileSync(path.join(out, 'photos', name), data);
-  photos[id] = `photos/${name}`;
+try { sharp = (await import('sharp')).default; } catch { console.log('Pictures will be used at full size.'); }
+
+async function pictures(folder, names, shape, what) {
+  const found = {};
+  const dir = path.join(site, folder);
+  for (const file of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
+    const ext = path.extname(file).toLowerCase();
+    if (!['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg'].includes(ext)) continue;
+    const id = slug(path.basename(file, path.extname(file)));
+    if (!names.has(id)) { console.log(`::warning::"${folder}/${file}" does not match ${what}, so it was not used.`); continue; }
+    let data = fs.readFileSync(path.join(dir, file));
+    let type = ext;
+    if (sharp && ext !== '.svg') try { data = await shape(sharp(data).rotate()).webp({ quality: 85 }).toBuffer(); type = '.webp'; } catch (e) { console.log(`::warning::${file}: ${e.message}`); continue; }
+    const name = `${id}-${crypto.createHash('sha1').update(data).digest('hex').slice(0, 8)}${type}`;
+    fs.mkdirSync(path.join(out, folder), { recursive: true });
+    fs.writeFileSync(path.join(out, folder, name), data);
+    found[id] = `${folder}/${name}`;
+  }
+  console.log(`${Object.keys(found).length} ${folder}.`);
+  return found;
 }
-fs.writeFileSync(path.join(out, 'data/photos.json'), JSON.stringify(photos));
-console.log(`${Object.keys(photos).length} driver photos.`);
-unknown.forEach((f) => console.log(`::warning::"${f}" does not match a driver's name, so it was not used.`));
+const photos = await pictures('photos', people, (s) => s.resize(480, 480, { fit: 'cover', position: 'top', withoutEnlargement: true }), "a driver's name");
+const logos = await pictures('logos', companies, (s) => s.trim().resize(640, 320, { fit: 'inside', withoutEnlargement: true }), 'a brand or F1 team');
+fs.writeFileSync(path.join(out, 'data/pictures.json'), JSON.stringify({ photos, logos }));
 
 // Give scripts and styles a fresh address with each version, so nobody is stuck on an old copy.
 const hash = crypto.createHash('sha1');
@@ -53,6 +59,6 @@ fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace(/((?:src|href)="(
 // The email script carries its own copy of the scoring rules and the season, in case the site can't be reached.
 const src = fs.readFileSync(path.join(root, 'backend/src/Code.js'), 'utf8');
 const scoring = fs.readFileSync(path.join(site, 'js/scoring.js'), 'utf8').replace(/^export .*$/m, '');
-const slim = { ...season, categories: season.categories.map(({ crews, source, car, ...c }) => c) };
+const slim = { ...season, categories: season.categories.map(({ crews, source, car, market, ...c }) => c) };
 fs.writeFileSync(path.join(root, 'backend/Code.gs'), src.replace('/*SCORING*/', () => scoring).replace('/*SEASON*/null', () => JSON.stringify(slim)));
 console.log(`Built version ${v}.`);

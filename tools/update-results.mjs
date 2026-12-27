@@ -1,6 +1,8 @@
 // Run by GitHub every two hours. Fetches results and saves them to site/data/results.json.
 import fs from 'node:fs';
 import { updateResults, syncF1Deadlines, syncIndyEntries } from './lib/results.mjs';
+import { updateOdds } from './lib/odds.mjs';
+import { oddsPoints } from '../site/js/scoring.js';
 
 const path = (p) => new URL(`../site/data/${p}`, import.meta.url);
 const read = (p, fallback) => { try { return JSON.parse(fs.readFileSync(path(p), 'utf8')); } catch { return fallback; } };
@@ -10,11 +12,11 @@ const cache = new Map();
 async function get(url) {
   if (cache.has(url)) return cache.get(url);
   const job = (async () => {
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(40000) });
       if (r.ok) return r.json();
       if (r.status === 404 || r.status === 403) return null;
-      await new Promise((ok) => setTimeout(ok, 2000 * (i + 1)));
+      await new Promise((ok) => setTimeout(ok, 2500 * (i + 1)));
     }
     throw new Error(`${new URL(url).host} did not answer`);
   })();
@@ -37,6 +39,10 @@ for (const sync of [syncF1Deadlines, syncIndyEntries]) {
   try { notes.push(...await sync(season, io)); } catch (e) { console.log(`Skipped: ${e.message}`); }
 }
 if (notes.length) { console.log(notes.join('\n')); fs.writeFileSync(path('season.json'), formatJson(season)); }
+
+const odds = await updateOdds({ season, previous: read('odds.json', {}), io: { ...io, year: season.year }, value: (c) => oddsPoints(c, season.points), log: console.log });
+odds.problems.forEach((p) => console.log(`Problem: ${p}`));
+if (odds.moved) fs.writeFileSync(path('odds.json'), `${JSON.stringify({ cats: odds.cats }, null, 1)}\n`);
 
 const { cats, watching, problems } = await updateResults({ season, previous, overrides, io, log: console.log });
 problems.forEach((p) => console.log(`Problem: ${p}`));

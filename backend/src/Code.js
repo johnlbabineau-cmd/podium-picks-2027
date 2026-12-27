@@ -101,7 +101,7 @@ function loadSeason() {
   try {
     var live = fetchJson('season.json');
     if (live && live.categories && live.categories.length) {
-      live.categories.forEach(function (c) { delete c.crews; delete c.source; });
+      live.categories.forEach(function (c) { delete c.crews; delete c.source; delete c.market; });
       season = live;
       cache.put('season-backup', JSON.stringify(live), 21600);
     }
@@ -333,7 +333,8 @@ function hourly() {
 function sendDue(now) {
   var season = loadSeason();
   var results = { cats: {} };
-  try { results = fetchJson('results.json'); } catch (e) { console.log('No results this hour: ' + e.message); }
+  var scoresReady = true; // Never email a score without both the results and the odds.
+  try { results = fetchJson('results.json'); season.odds = fetchJson('odds.json').cats || {}; } catch (e) { scoresReady = false; console.log('No scores this hour: ' + e.message); }
   var done = {};
   readAll('Sent').forEach(function (r) { done[r.key] = true; });
   var picks = {};
@@ -365,10 +366,10 @@ function sendDue(now) {
       }
       // Just closed: a copy of what they picked.
       var lk = 'closed:' + c.id + ':' + p.id;
-      if (on(p.results) && until <= 0 && until > -36 * HOUR && p.picks[c.id] && !done[lk]) { closed.push(c); closedKeys.push(lk); }
+      if (scoresReady && on(p.results) && until <= 0 && until > -36 * HOUR && p.picks[c.id] && !done[lk]) { closed.push(c); closedKeys.push(lk); }
       // Result confirmed.
       var rk = 'result:' + c.id + ':' + p.id;
-      if (on(p.results) && r.status === 'final' && p.picks[c.id] && now - Date.parse(r.changedAt) < 5 * 24 * HOUR && !done[rk]) { settled.push(c); settledKeys.push(rk); }
+      if (scoresReady && on(p.results) && r.status === 'final' && p.picks[c.id] && now - Date.parse(r.changedAt) < 5 * 24 * HOUR && !done[rk]) { settled.push(c); settledKeys.push(rk); }
     });
 
     if (closing.length) {
@@ -377,11 +378,11 @@ function sendDue(now) {
       send(p, keys, closing.length === 1 ? closing[0].short + ' closes in ' + time : closing.length + ' predictions close in ' + time,
         '<p>You have not made ' + (closing.length === 1 ? 'this pick' : 'these picks') + ' yet:</p>' + closing.map(function (c) {
           return row(c.short, link('#/pick/' + c.id, 'Make this pick'));
-        }).join('') + '<p>After that it scores 0, so take a guess even if you are not sure.</p>');
+        }).join('') + '<p>After that it scores 0, so take a guess even if you are not sure. Long shots pay the most.</p>');
     }
     if (closed.length) {
       send(p, closedKeys, closed.length === 1 ? closed[0].short + ' is locked in' : closed.length + ' of your picks are locked in',
-        '<p>These can no longer be changed. Here is what you went with:</p>' + closed.map(function (c) { return row(c.short, esc(pickText(season, c, p.picks[c.id]))); }).join('') +
+        '<p>These can no longer be changed. Here is what you went with:</p>' + closed.map(function (c) { return row(c.short, esc(pickText(season, c, p.picks[c.id])) + '. Worth up to <b>' + pts(maxPoints(c, season.points, season.odds, p.picks[c.id])) + '</b>.'); }).join('') +
         '<p>' + link('#/results', 'See what everyone else picked') + '</p>');
     }
     if (settled.length) {
@@ -393,9 +394,9 @@ function sendDue(now) {
           var r = results.cats[c.id];
           var s = mine.byCat[c.id];
           var what = c.type === 'one'
-            ? esc(winnerText(season, c, r)) + ' won. You picked ' + esc(pickText(season, c, p.picks[c.id])) + '.'
+            ? esc(winnerText(season, c, r)) + ' won. You picked ' + esc(pickText(season, c, p.picks[c.id])) + (s.points ? '.' : ', which would have paid ' + s.max + '.')
             : 'Final standings confirmed.';
-          return row(c.short, what + ' <b>' + pts(s.points) + '</b> out of ' + s.max + '.');
+          return row(c.short, what + ' You scored <b>' + pts(s.points) + '</b>' + (c.type === 'one' ? '.' : ' out of ' + s.max + '.'));
         }).join('') + '<p>You are ' + ordinal(mine.place) + ' of ' + board.length + ' with ' + pts(mine.total) + '.</p><p>' + link('#/standings', 'See the standings') + '</p>');
     }
   });
@@ -403,7 +404,7 @@ function sendDue(now) {
   // Mondays, if anything changed in the last week: where everyone stands.
   var d = new Date(now);
   var fresh = season.categories.some(function (c) { var r = (results.cats || {})[c.id] || {}; return (r.status === 'live' || r.status === 'final') && now - Date.parse(r.changedAt) < 7 * 24 * HOUR; });
-  if (d.getUTCDay() === 1 && d.getUTCHours() >= 13 && fresh && board.length > 1) {
+  if (scoresReady && d.getUTCDay() === 1 && d.getUTCHours() >= 13 && fresh && board.length > 1) {
     var week = d.toISOString().slice(0, 10);
     players.forEach(function (p) {
       var k = 'week:' + week + ':' + p.id;

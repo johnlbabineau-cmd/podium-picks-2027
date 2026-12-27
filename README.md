@@ -9,7 +9,7 @@ A predictions league for the 2027 racing season. Friends make 15 picks, each one
 | Part | Where it lives | What it does |
 | --- | --- | --- |
 | The website | This repository, published by GitHub Pages | Everything people see |
-| Results | `.github/workflows/publish.yml`, every two hours | Reads results from Wikipedia, NASCAR and the Jolpica F1 feed, then republishes the site |
+| Results and odds | `.github/workflows/publish.yml`, every two hours | Reads results from Wikipedia, NASCAR and the Jolpica F1 feed, and odds from Kalshi and Polymarket, then republishes the site |
 | Sign-ups, picks and emails | A Google Sheet with a small script behind it | Saves picks, refuses late ones, sends the emails |
 
 ## Switch on sign-ups and emails
@@ -29,14 +29,14 @@ Everyone's picks and email addresses are in the Google Sheet. Keep the sheet pri
 
 If `backend/Code.gs` changes later, paste the new version over the old one, then choose **Deploy**, **Manage deployments**, the pencil, **New version**, **Deploy**. The address stays the same.
 
-## Add driver photos
+## Add driver photos and brand logos
 
-Cards show a helmet in team colours until there is a photo.
+Cards show a helmet in team colours until there is a photo, and a drawing of a car until there is a logo.
 
-1. Name the picture after the driver, for example `Lando Norris.jpg`. JPG, PNG and WebP all work.
-2. Open the [`site/photos`](site/photos) folder, choose **Add file**, then **Upload files**, and drop pictures in. You can do many at once.
+- **Photos** go in [`site/photos`](https://github.com/johnlbabineau-cmd/podium-picks-2027/upload/main/site/photos), named after the driver, for example `Lando Norris.jpg`.
+- **Logos** go in [`site/logos`](https://github.com/johnlbabineau-cmd/podium-picks-2027/upload/main/site/logos), named after the brand, for example `Porsche.png`. The [list of names](site/logos/README.md) is in that folder. PNG with a see-through background, or SVG, looks best.
 
-The site crops them and puts each one on every card for that driver. Use pictures you are allowed to use, because the site is public.
+Those two links open GitHub's upload page. Drop in as many as you like at once and press **Commit changes**. The site crops, resizes and places them by itself in about two minutes. Use pictures you are allowed to use, because the site is public.
 
 ## Fix a result by hand
 
@@ -56,12 +56,16 @@ Don't remove a driver after people have started picking, because their saved pic
 
 ## Points
 
-- Winner picks: 25 each.
-- F1 drivers: 5 for the exact place, 3 if one place off, 1 if two off.
-- F1 constructors: double that.
-- NASCAR top 16: the same as F1 drivers, plus 2 for every driver who makes the top 16.
+- **Winner picks** pay by the odds: 10 divided by the chance that Kalshi and Polymarket give it, from 10 up to 100 points. A 1 in 4 chance pays 40. If both sites have a market, the two are averaged. If neither does, a right pick pays a flat 25.
+- **F1 drivers:** the champion pays by the odds. Every other place is 5 if exact, 3 if one place off, 1 if two off.
+- **F1 constructors:** the same, with place points doubled.
+- **NASCAR top 16:** the same as F1 drivers, plus 2 for every driver who makes the top 16.
 
-The rules are in [`site/js/scoring.js`](site/js/scoring.js). The website and the emails share that file.
+Odds are read every two hours into [`site/data/odds.json`](site/data/odds.json). When a prediction closes, its odds are frozen, so the same pick pays everyone the same. Brand odds are added up from cars or drivers where a market lists those.
+
+In 2026 these had a market: F1 drivers, F1 constructors, NASCAR, Daytona 24, Daytona 500, Indy 500, Monaco and Le Mans. The race markets only opened between 4 and 30 days before the race. The other seven had none.
+
+The numbers behind this are `perChance`, `min`, `max` and `winner` at the top of [`site/data/season.json`](site/data/season.json). The rules are in [`site/js/scoring.js`](site/js/scoring.js). The website and the emails share that file.
 
 ## For developers
 

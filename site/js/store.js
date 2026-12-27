@@ -6,7 +6,7 @@ const KEY = 'podium-picks-2027';
 export const example = new URLSearchParams(location.search).has('example');
 export const connected = !!API || example;
 
-export const state = { season: null, results: { cats: {} }, photos: {}, players: [], me: null, picks: {}, skew: 0, leagueError: false };
+export const state = { season: null, results: { cats: {} }, photos: {}, logos: {}, players: [], me: null, picks: {}, skew: 0, leagueError: false };
 
 const local = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const keep = (o) => { try { localStorage.setItem(KEY, JSON.stringify({ ...local(), ...o })); } catch { /* Private mode: picks last until the tab closes. */ } };
@@ -46,10 +46,12 @@ function mine(r) {
 
 export async function load() {
   const saved = local();
-  const [season, results, photos] = await Promise.all([json('data/season.json', true), json('data/results.json', true).catch(() => ({ cats: {} })), json('data/photos.json').catch(() => ({}))]);
-  Object.assign(state, { season, results, photos });
+  const [season, results, odds, pictures] = await Promise.all([json('data/season.json', true), json('data/results.json', true).catch(() => ({ cats: {} })), json('data/odds.json', true).catch(() => ({ cats: {} })), json('data/pictures.json').catch(() => ({}))]);
+  season.odds = odds.cats || {};
+  Object.assign(state, { season, results, photos: pictures.photos || {}, logos: pictures.logos || {} });
   if (example) {
     const x = await json('data/example.json');
+    season.odds = x.odds || {};
     Object.assign(state, { results: x.results, players: x.players, me: x.me, picks: x.players[0].picks, skew: Date.parse(x.now) - Date.now() });
     return;
   }
@@ -60,7 +62,7 @@ export async function load() {
 // Slower calls, made after the page is already showing.
 export async function refresh() {
   if (example) return;
-  const jobs = [json('data/results.json', true).then((r) => { state.results = r; }).catch(() => {})];
+  const jobs = [json('data/results.json', true).then((r) => { state.results = r; }).catch(() => {}), json('data/odds.json', true).then((o) => { state.season.odds = o.cats || {}; }).catch(() => {})];
   if (API) {
     jobs.push(ask({ a: 'league' }).then((r) => { state.players = r.players; state.leagueError = false; }).catch(() => { state.leagueError = true; }));
     if (local().token) jobs.push(ask({ a: 'me', token: local().token }).then(mine).catch(() => {}));

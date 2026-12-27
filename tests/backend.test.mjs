@@ -80,7 +80,7 @@ test('result emails say who won, what you picked, your points and your place', (
   g.state.results = { cats: { daytona24: { status: 'final', winner: 'porsche', changedAt: '2027-02-01T09:30:00Z' }, wrc: { status: 'live', winner: 'toyota', changedAt: '2027-01-25T00:00:00Z' } } };
   g.hourly(); g.hourly(); g.state.now += 2 * H; g.hourly();
   assert.deepEqual(g.state.mail.map((m) => m.subject), ['Daytona 24: you scored 25 points', 'Daytona 24: you scored 0 points']);
-  assert.ok(g.state.mail[0].body.includes('Porsche won. You picked Porsche. 25 points out of 25.')); assert.ok(g.state.mail[0].body.includes('1st of 2'));
+  assert.ok(g.state.mail[0].body.includes('Porsche won. You picked Porsche. You scored 25 points.')); assert.ok(g.state.mail[0].body.includes('1st of 2'));
   // Monday 1 Feb, 13:00 UTC onwards: weekly round-up, once.
   g.state.mail.length = 0; g.state.now = T('2027-02-01T13:10:00Z'); g.hourly(); g.state.now += H; g.hourly();
   assert.deepEqual(g.state.mail.map((m) => m.subject), ['You are 1st of 2 this week', 'You are 2nd of 2 this week']);
@@ -115,4 +115,17 @@ test('names that look like dates stay as typed', () => {
   assert.equal(g.get().players[0].name, 'May 5');
   g.call({ a: 'settings', token: a.token, name: '10-12', weekly: false }); const m = g.call({ a: 'me', token: a.token });
   assert.equal(m.me.name, '10-12'); assert.equal(m.me.weekly, false); assert.equal(m.picks.wrc, 'ford'); assert.equal(g.get().players[0].name, '10-12');
+});
+test('emails use the odds, and wait if the odds cannot be read', () => {
+  const g = start(); const a = g.join('Ann', 'ann@x.com'); const b = g.join('Bo', 'bo@x.com');
+  g.call({ a: 'save', token: a.token, picks: { daytona24: 'bmw' } }); g.call({ a: 'save', token: b.token, picks: { daytona24: 'porsche' } });
+  g.state.season.categories.forEach((c) => { if (c.id !== 'daytona24') c.lockAt = '2027-12-01T00:00:00Z'; }); g.clearCache();
+  g.state.mail.length = 0; g.state.quota = 100; g.state.odds = { cats: { daytona24: { chances: { porsche: 0.5, bmw: 0.16, cadillac: 0.34 } } } };
+  g.state.now = T('2027-01-30T19:00:00Z'); g.hourly();
+  assert.ok(g.state.mail[0].body.includes('BMW. Worth up to 63 points.')); assert.ok(g.state.mail[1].body.includes('Porsche. Worth up to 20 points.'));
+  g.state.mail.length = 0; g.state.results = { cats: { daytona24: { status: 'final', winner: 'bmw', changedAt: '2027-02-02T09:30:00Z' } } };
+  const odds = g.state.odds; g.state.odds = null; g.state.now = T('2027-02-02T10:00:00Z'); g.hourly(); assert.equal(g.state.mail.length, 0);
+  g.state.odds = odds; g.state.now += H; g.hourly();
+  assert.deepEqual(g.state.mail.map((m) => m.subject), ['Daytona 24: you scored 63 points', 'Daytona 24: you scored 0 points']);
+  assert.ok(g.state.mail[1].body.includes('You picked Porsche, which would have paid 20.'));
 });

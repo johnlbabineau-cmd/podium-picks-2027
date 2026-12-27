@@ -5,8 +5,8 @@ import crypto from 'node:crypto';
 
 const here = (p) => new URL(`../${p}`, import.meta.url);
 
-export function fakeGoogle({ now = Date.now(), quota = 100, results = { cats: {} }, season } = {}) {
-  const state = { now, quota, results, season: season || JSON.parse(fs.readFileSync(here('site/data/season.json'))), mail: [], sheets: {}, triggers: [], down: false };
+export function fakeGoogle({ now = Date.now(), quota = 100, results = { cats: {} }, odds = { cats: {} }, season } = {}) {
+  const state = { now, quota, results, odds, season: season || JSON.parse(fs.readFileSync(here('site/data/season.json'))), mail: [], sheets: {}, triggers: [], down: false };
   const cache = new Map();
   class FakeDate extends Date {
     constructor(...a) { if (a.length) super(...a); else super(state.now); }
@@ -52,7 +52,7 @@ export function fakeGoogle({ now = Date.now(), quota = 100, results = { cats: {}
     MailApp: { getRemainingDailyQuota: () => state.quota, sendEmail: (m) => { if (state.quota < 1) throw new Error('quota'); state.quota--; state.mail.push(m); } },
     ScriptApp: { getProjectTriggers: () => state.triggers, deleteTrigger: (t) => state.triggers.splice(state.triggers.indexOf(t), 1), newTrigger: (f) => ({ timeBased: () => ({ everyHours: () => ({ create: () => state.triggers.push({ getHandlerFunction: () => f }) }) }) }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (t) => ({ setMimeType: () => t }) },
-    UrlFetchApp: { fetch: (u) => { if (state.down) throw new Error('site down'); const o = u.includes('season.json') ? state.season : state.results; return { getResponseCode: () => 200, getContentText: () => JSON.stringify(o) }; } },
+    UrlFetchApp: { fetch: (u) => { if (state.down) throw new Error('site down'); const o = u.includes('season.json') ? state.season : u.includes('odds.json') ? state.odds : state.results; if (!o) throw new Error('missing'); return { getResponseCode: () => 200, getContentText: () => JSON.stringify(o) }; } },
   });
   vm.runInContext(fs.readFileSync(here('backend/Code.gs'), 'utf8'), ctx);
   ctx.setup();

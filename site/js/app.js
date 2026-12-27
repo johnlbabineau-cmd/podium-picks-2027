@@ -1,5 +1,5 @@
 import { helmet, car, flag, inkOn } from './art.js';
-import { scoreCategory, scorePlayer, leaderboard, realOrder, maxPoints } from './scoring.js';
+import { scoreCategory, scorePlayer, leaderboard, winnerPoints, oddsPoints } from './scoring.js';
 import { state, load, refresh, now, cat, locked, byClosing, pool, savePick, sendCode, signIn, saveSettings, stopEmails, signOut, connected, example } from './store.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -37,30 +37,49 @@ function bust(name, c1, c2) {
   const photo = state.photos[slug(name)];
   return `<span class="bust" style="--c1:${c1};--c2:${c2}">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : helmet(name, c1, c2)}</span>`;
 }
+// A brand's logo once one has been added (see the README), and a drawing until then.
+const logo = (id) => state.logos[id] || state.logos[slug((state.season.brands[id] || state.season.teams[id] || { name: id }).name)];
+const badge = (id, drawing) => (logo(id) ? `<span class="logo"><img src="${esc(logo(id))}" alt="" loading="lazy"></span>` : drawing);
+
+/* ---------- Odds ---------- */
+const market = (c) => state.season.odds?.[c.id];
+const worth = (c, id) => winnerPoints(c, id, state.season.points, state.season.odds);
+function chance(c, id) {
+  const m = market(c);
+  if (!m) return '';
+  const p = m.chances[id];
+  return p === undefined ? 'Not in the market yet' : p < 0.01 ? 'Under 1% chance' : `${Math.round(p * 100)}% chance`;
+}
+const price = (c, id) => `<span class="price"><b>${worth(c, id)} pts</b>${market(c) ? `<span>${chance(c, id)}</span>` : ''}</span>`;
+function oddsNote(c) {
+  const m = market(c);
+  if (locked(c)) return m ? `Points were set by the odds on ${m.from.join(' and ')} when this closed.` : 'No prediction market covered this, so a right pick pays a flat 25.';
+  return m ? `Odds from ${m.from.join(' and ')}, last changed ${day(m.at)}. Points are final when this closes.` : 'No Kalshi or Polymarket odds for this yet, so a right pick pays a flat 25. If a market opens, points switch to its odds.';
+}
 const driverBust = (id) => { const d = state.season.drivers[id]; return bust(d.name, d.c1, d.c2); };
 
 function entry(c, id) { return pool(c)[id] || { name: id, c1: '#6A7685', c2: '#D5DCE4' }; }
 function thumb(c, id) {
   const e = entry(c, id);
   if (c.kind === 'driver') return bust(e.name, e.c1, e.c2);
-  if (c.kind === 'team') return `<span class="bust" style="--c1:${e.c1};--c2:${e.c2}">${helmet(state.season.drivers[e.drivers[0]].name, e.c1, e.c2)}</span>`;
-  return `<span class="carlet">${car(c.car, e.c1, e.c2)}</span>`;
+  if (c.kind === 'team') return badge(id, `<span class="bust" style="--c1:${e.c1};--c2:${e.c2}">${helmet(state.season.drivers[e.drivers[0]].name, e.c1, e.c2)}</span>`);
+  return badge(id, `<span class="carlet">${car(c.car, e.c1, e.c2)}</span>`);
 }
 
-function driverCard(id, { pressed, badge, off, tag = 'button' } = {}) {
+function driverCard(c, id, { pressed, badge, off, tag = 'button' } = {}) {
   const d = state.season.drivers[id];
   return `<${tag} class="card${pressed ? ' on' : ''}" ${tag === 'button' ? `type="button" data-pick="${esc(id)}" aria-pressed="${!!pressed}" ${off ? 'disabled' : ''}` : ''} style="--c1:${d.c1};--c2:${d.c2};--on:${inkOn(d.c1)}">
 ${badge ? `<span class="badge">${badge}</span>` : ''}<i class="num" aria-hidden="true">${esc(d.num)}</i>${bust(d.name, d.c1, d.c2)}
-<span class="txt"><b>${esc(d.name)}</b><span>${esc(d.team)}</span></span></${tag}>`;
+<span class="txt"><b>${esc(d.name)}</b><span>${esc(d.team)}</span>${c.type === 'one' ? price(c, id) : market(c) ? `<span class="price"><span>${chance(c, id)} of the title</span></span>` : ''}</span></${tag}>`;
 }
 
-function brandCard(c, id, { pressed, badge, off } = {}) {
+function brandCard(c, id, { pressed, badge: tag, off } = {}) {
   const b = state.season.brands[id];
   const crew = (c.crews?.[id] || []).map((x) => x.split(', '));
   const known = Object.values(state.season.drivers);
   return `<button type="button" class="card brand-card${pressed ? ' on' : ''}" data-pick="${esc(id)}" aria-pressed="${!!pressed}" ${off ? 'disabled' : ''} style="--c1:${b.c1};--c2:${b.c2}">
-${badge ? `<span class="badge">${badge}</span>` : ''}<span class="plate">${car(c.car, b.c1, b.c2)}</span>
-<span class="body"><h3>${esc(b.name)}</h3>${crew.length ? `<ul class="crew">${crew.map(([n, team]) => { const d = known.find((x) => x.name === n && x.brand) || b; return `<li>${bust(n, d.c1, d.c2)}<b>${esc(n)}</b><span>${esc(team)}</span></li>`; }).join('')}</ul>` : `<span class="soft">${id === 'other' ? 'Pick this if you think a brand not shown here wins.' : 'Drivers not announced yet.'}</span>`}</span></button>`;
+${tag ? `<span class="badge">${tag}</span>` : ''}<span class="plate${logo(id) ? ' has-logo' : ''}">${badge(id, car(c.car, b.c1, b.c2))}</span>
+<span class="body"><span class="line"><h3>${esc(b.name)}</h3>${price(c, id)}</span>${crew.length ? `<ul class="crew">${crew.map(([n, team]) => { const d = known.find((x) => x.name === n && x.brand) || b; return `<li>${bust(n, d.c1, d.c2)}<b>${esc(n)}</b><span>${esc(team)}</span></li>`; }).join('')}</ul>` : `<span class="soft">${id === 'other' ? 'Pick this if you think a brand not shown here wins.' : 'Drivers not announced yet.'}</span>`}</span></button>`;
 }
 
 /* ---------- Home ---------- */
@@ -135,10 +154,10 @@ let draft = null; // { id, pick, had, dirty }
 
 function howScored(c) {
   const p = state.season.points;
-  if (c.type === 'one') return `${p.winner} points if you are right.`;
+  if (c.type === 'one') return market(c) ? 'The less likely your pick, the more it pays.' : '';
   const x = c.double ? 2 : 1;
   const base = `${p.exact * x} points for each exact place, ${p.one * x} if one place off, ${p.two * x} if two places off.`;
-  return c.type === 'top16' ? `${base} Plus ${p.inTop16} for every driver who makes the top 16.` : base;
+  return `${market(c) ? 'The champion pays by the odds. Other places: ' : ''}${market(c) ? base.replace(/ points/, '') : base}${c.type === 'top16' ? ` Plus ${p.inTop16} for every driver who makes the top 16.` : ''}`;
 }
 
 function pickPage(id) {
@@ -153,7 +172,7 @@ function pickPage(id) {
     : c.type === 'order' ? `Drag ${c.kind === 'team' ? 'teams' : 'drivers'} into the order you expect, or tap a number to jump straight to that place. The list starts in 2026 finishing order.`
       : 'Tap 16 drivers in the order you think they finish. Then drag them to adjust.';
   main.innerHTML = `<div class="wrap page"><div class="ask"><h1>${esc(c.title)}</h1><p class="lede" style="margin:0">${intro}</p>
-<div class="facts">${factFlag(c)}<p class="soft">${howScored(c)}</p><p class="soft">2026: ${esc(c.last)}${c.type === 'one' ? '' : ' finished first'}</p></div></div><div id="editor"></div></div>
+<div class="facts">${factFlag(c)}<p class="soft">2026: ${esc(c.last)}${c.type === 'one' ? '' : ' finished first'}</p></div><p class="soft odds">${[howScored(c), oddsNote(c)].filter(Boolean).join(' ')} <a href="#/how">How points work</a></p></div><div id="editor"></div></div>
 <div class="savebar"><div class="wrap"><p id="save-note"></p><div class="acts"><button class="btn" id="save" type="button"></button></div></div></div>`;
   paintEditor(c);
   paintSave(c);
@@ -166,7 +185,7 @@ const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M1
 function orderRow(c, id, i, n) {
   const e = entry(c, id);
   return `<li class="row" data-id="${esc(id)}" style="--c1:${e.c1}"><select class="pos" aria-label="Place for ${esc(e.name)}">${Array.from({ length: n }, (_, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${k + 1}</option>`).join('')}</select>${thumb(c, id)}
-<span class="who2"><b>${esc(e.name)}</b><span>${esc(c.kind === 'team' ? e.drivers.map((d) => state.season.drivers[d].name.split(' ').slice(1).join(' ')).join(' and ') : e.team)}</span></span><span class="no" aria-hidden="true">${esc(e.num || '')}</span>
+<span class="who2"><b>${esc(e.name)}</b><span>${esc(c.kind === 'team' ? e.drivers.map((d) => state.season.drivers[d].name.split(' ').slice(1).join(' ')).join(' and ') : e.team)}</span>${market(c) ? (i === 0 ? `<span class="price"><b>${worth(c, id)} pts as champion</b><span>${chance(c, id)}</span></span>` : `<span class="small">${chance(c, id)} of the title</span>`) : ''}</span><span class="no" aria-hidden="true">${esc(e.num || '')}</span>
 <span class="tools">${c.type === 'top16' ? `<button class="drop" type="button" data-drop="${esc(id)}" aria-label="Remove ${esc(e.name)}">${CROSS}</button>` : ''}<span class="grip" aria-hidden="true">${GRIP}</span></span></li>`;
 }
 
@@ -174,14 +193,14 @@ function paintEditor(c) {
   const box = $('#editor');
   if (c.type === 'one') {
     box.innerHTML = c.kind === 'driver'
-      ? `<div class="cards">${c.options.map((id) => driverCard(id, { pressed: draft.pick === id, badge: draft.pick === id ? 'Your pick' : '' })).join('')}</div>`
+      ? `<div class="cards">${c.options.map((id) => driverCard(c, id, { pressed: draft.pick === id, badge: draft.pick === id ? 'Your pick' : '' })).join('')}</div>`
       : `<div class="brands${c.options.length === 4 ? ' four' : ''}">${c.options.map((id) => brandCard(c, id, { pressed: draft.pick === id, badge: draft.pick === id ? 'Your pick' : '' })).join('')}</div>`;
     return;
   }
   if (c.type === 'order') {
     box.innerHTML = `<ol class="rows narrow" style="margin:0 auto">${draft.pick.map((id, i) => orderRow(c, id, i, draft.pick.length)).join('')}</ol>`;
   } else {
-    box.innerHTML = `<div class="duo"><section><div class="sec-head"><h2>Drivers</h2><button class="linkish" type="button" data-act="fill">${draft.pick.length ? 'Fill the rest from 2026' : 'Start from the 2026 top 16'}</button></div><div class="cards">${c.options.map((id) => { const at = draft.pick.indexOf(id); return driverCard(id, { pressed: at >= 0, badge: at >= 0 ? at + 1 : '', off: at < 0 && draft.pick.length >= c.size }); }).join('')}</div></section>
+    box.innerHTML = `<div class="duo"><section><div class="sec-head"><h2>Drivers</h2><button class="linkish" type="button" data-act="fill">${draft.pick.length ? 'Fill the rest from 2026' : 'Start from the 2026 top 16'}</button></div><div class="cards">${c.options.map((id) => { const at = draft.pick.indexOf(id); return driverCard(c, id, { pressed: at >= 0, badge: at >= 0 ? at + 1 : '', off: at < 0 && draft.pick.length >= c.size }); }).join('')}</div></section>
 <section class="side" id="order"><div class="sec-head"><h2>Your top 16</h2></div><ol class="rows">${draft.pick.map((id, i) => orderRow(c, id, i, draft.pick.length)).join('')}${Array.from({ length: c.size - draft.pick.length }, (_, k) => `<li class="row slot"><span class="pos">${draft.pick.length + k + 1}</span><span>Empty</span></li>`).join('')}</ol></section></div>`;
   }
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -202,8 +221,8 @@ function change(c, pick) {
 function paintSave(c) {
   const p = draft.pick, n = Array.isArray(p) ? p.length : 0;
   const ready = c.type === 'one' ? !!p : c.type === 'top16' ? n === c.size : true;
-  const note = c.type === 'one' ? (p ? `<b>${esc(entry(c, p).name)}</b>` : c.kind === 'driver' ? 'No driver picked yet' : 'No brand picked yet')
-    : c.type === 'top16' ? `<b>${n} of 16</b> picked` : `<b>${esc(entry(c, p[0]).name)}</b> to win it`;
+  const note = c.type === 'one' ? (p ? `<b>${esc(entry(c, p).name)}</b>, worth ${worth(c, p)} points` : c.kind === 'driver' ? 'No driver picked yet' : 'No brand picked yet')
+    : c.type === 'top16' ? `<b>${n} of 16</b> picked` : `<b>${esc(entry(c, p[0]).name)}</b> as champion${market(c) ? `, worth ${worth(c, p[0])} points` : ''}`;
   $('#save-note').innerHTML = draft.had && !draft.dirty ? `Saved: ${note}` : note;
   const b = $('#save');
   b.disabled = !ready;
@@ -229,15 +248,15 @@ async function save() {
 
 /* A prediction that has closed: your pick, everyone's picks, and the result. */
 function closedPage(c) {
-  const r = result(c), pick = state.picks[c.id], s = scoreCategory(c, pick, r, state.season.points);
+  const r = result(c), pick = state.picks[c.id], s = scoreCategory(c, pick, r, state.season.points, state.season.odds);
   const people = state.players.filter((p) => p.picks[c.id]);
   let body;
   if (c.type === 'one') {
     const votes = c.options.map((id) => [id, people.filter((p) => p.picks[c.id] === id)]).filter(([, l]) => l.length).sort((a, b) => b[1].length - a[1].length);
-    body = `<section><div class="sec-head"><h2>What everyone picked</h2></div>${votes.length ? `<ol class="votes">${votes.map(([id, l]) => `<li>${thumb(c, id)}<span><b>${esc(entry(c, id).name)}</b><br><span class="soft">${l.map((p) => esc(p.name)).join(', ')}</span></span><b class="n">${r.winner === id && s.scored ? '<span class="good">+25</span>' : ''}</b></li>`).join('')}</ol>` : '<p class="soft">Nobody made this pick.</p>'}</section>`;
+    body = `<section><div class="sec-head"><h2>What everyone picked</h2></div>${votes.length ? `<ol class="votes">${votes.map(([id, l]) => `<li>${thumb(c, id)}<span><b>${esc(entry(c, id).name)}</b>, worth ${worth(c, id)} points<br><span class="soft">${l.map((p) => esc(p.name)).join(', ')}</span></span><b class="n">${r.winner === id && s.scored ? `<span class="good">+${worth(c, id)}</span>` : ''}</b></li>`).join('')}</ol>` : '<p class="soft">Nobody made this pick.</p>'}</section>`;
   } else body = `${pick ? `<section><div class="sec-head"><h2>Your order</h2></div>${orderTable(c, s, pick)}</section>` : ''}<section><div class="sec-head"><h2>Everyone else</h2></div><p>${people.filter((p) => p.id !== state.me?.id).map((p) => `<a href="#/player/${p.id}/${c.id}">${esc(p.name)}</a>`).join(', ') || 'Nobody else made this pick.'}</p></section>`;
   main.innerHTML = `<div class="wrap page narrow"><div class="ask"><h1>${esc(c.title)}</h1>${statusLine(c)}</div>
-<div class="panel"><h3>${pick ? `Your pick: ${esc(c.type === 'one' ? entry(c, pick).name : `${entry(c, pick[0]).name} first`)}` : 'You did not make this pick'}</h3>${s.scored && pick ? `<p><b>${plural(s.points, 'point')}</b> out of ${s.max}${s.final ? '.' : ', if the season ended today.'}</p>` : `<p>${pick ? 'Points are added once there is a confirmed result.' : 'It scores 0.'}</p>`}</div>
+<div class="panel"><h3>${pick ? `Your pick: ${esc(c.type === 'one' ? entry(c, pick).name : `${entry(c, pick[0]).name} first`)}` : 'You did not make this pick'}</h3>${s.scored && pick ? `<p><b>${plural(s.points, 'point')}</b> out of ${s.max}${s.final ? '.' : ', if the season ended today.'}</p>` : `<p>${pick ? `Worth up to ${s.max} points. They are added once there is a confirmed result.` : 'It scores 0.'}</p>`}<p class="soft">${oddsNote(c)}</p></div>
 ${resultCard(c)}${body}<p><a href="#/results">See all results</a></p></div>`;
 }
 
@@ -256,12 +275,12 @@ function resultCard(c) {
   if (c.type === 'one' && !c.season) {
     const e = pool(c)[r.winner];
     const right = state.players.filter((p) => p.picks[c.id] === r.winner);
-    return `<article class="res">${head}<div class="won">${c.kind === 'driver' ? (e && !r.winner.startsWith('other') ? driverBust(r.winner) : bust(r.winnerName || '?', '#6A7685', '#D5DCE4')) : `<span>${car(c.car, e?.c1 || '#6A7685', e?.c2 || '#D5DCE4')}</span>`}<span><b>${esc(!e || r.winner.startsWith('other') ? r.winnerName || 'Another entry' : e.name)}</b>won</span></div>${state.players.length ? `<p class="soft">${right.length ? `Called it: ${right.map((p) => esc(p.name)).join(', ')}` : 'Nobody called it.'}</p>` : ''}</article>`;
+    return `<article class="res">${head}<div class="won">${c.kind === 'driver' ? (e && !r.winner.startsWith('other') ? driverBust(r.winner) : bust(r.winnerName || '?', '#6A7685', '#D5DCE4')) : `<span>${badge(r.winner, car(c.car, e?.c1 || '#6A7685', e?.c2 || '#D5DCE4'))}</span>`}<span><b>${esc(!e || r.winner.startsWith('other') ? r.winnerName || 'Another entry' : e.name)}</b>won</span></div>${state.players.length ? `<p class="soft">${right.length ? `Called it: ${right.map((p) => esc(p.name)).join(', ')}` : 'Nobody called it.'}</p>` : ''}</article>`;
   }
   return `<article class="res">${head}${r.label ? `<p class="soft">${esc(r.label)}</p>` : ''}<ol class="top3">${rows.slice(0, 3).map(line).join('')}</ol>${rows.length > 3 ? `<details><summary>Show all ${rows.length}</summary><ol class="top3">${rows.slice(3).map((t, i) => line(t, i + 3)).join('')}</ol></details>` : ''}</article>`;
 }
 function thumbSmall(c, id) {
-  if (c.kind === 'brand') { const b = state.season.brands[id]; return `<span class="bust" style="--c1:${b.c1};--c2:${b.c2}">${helmet(b.name, b.c1, b.c2)}</span>`; }
+  if (c.kind === 'brand') { const b = state.season.brands[id]; return badge(id, `<span class="bust" style="--c1:${b.c1};--c2:${b.c2}">${helmet(b.name, b.c1, b.c2)}</span>`); }
   return pool(c)[id] ? thumb(c, id) : bust(id, '#6A7685', '#D5DCE4');
 }
 
@@ -290,21 +309,28 @@ ${open && mine[open] && locked(cat(open)) ? `<section id="detail"><div class="se
 }
 
 /* ---------- How it works ---------- */
+function pointsNow() {
+  const row = (c) => { const m = market(c); const best = m && c.options.filter((id) => m.chances[id] !== undefined).sort((x, y) => m.chances[y] - m.chances[x])[0]; return `<tr><td><a href="#/pick/${c.id}">${esc(c.short)}</a></td><td>${m ? esc(m.from.join(' and ')) : '<span class="soft">No market yet</span>'}</td><td>${best ? `${esc(entry(c, best).name)}, ${chance(c, best).replace(' chance', '')}` : ''}</td><td class="r"><b>${best ? worth(c, best) : state.season.points.winner}</b></td></tr>`; };
+  return `<div class="scroll"><table><thead><tr><th>Prediction</th><th>Odds from</th><th>Favorite</th><th class="r">Pays</th></tr></thead><tbody>${byClosing().map(row).join('')}</tbody></table></div>`;
+}
+
 function how() {
   const P = state.season.points;
-  const total = state.season.categories.reduce((n, c) => n + maxPoints(c, P), 0);
   main.innerHTML = `<div class="wrap page narrow"><div><h1>How it works</h1></div>
 <ol class="steps"><li><div><h3>Make your picks</h3><p>There are 15. Do them all now or a few at a time. You can change a pick until it closes.</p></div></li>
 <li><div><h3>Add your name and email</h3><p>We email you a 6-digit code, so there is no password. Your email is never shown to anyone else.</p></div></li>
 <li><div><h3>Picks lock when racing starts</h3><p>Each prediction closes when its first event starts. Nobody can see your pick before then.</p></div></li>
 <li><div><h3>Watch the standings</h3><p>Results are checked every two hours and points add themselves.</p></div></li></ol>
-<section><div class="sec-head"><h2>Points</h2></div><div class="scroll"><table><thead><tr><th>Prediction</th><th>How you score</th><th class="r">Most you can get</th></tr></thead><tbody>
-<tr><td>12 winner picks</td><td>${P.winner} for each one you get right</td><td class="r"><b>300</b></td></tr>
-<tr><td>F1 drivers</td><td>${howScored(cat('f1-drivers'))}</td><td class="r"><b>110</b></td></tr>
-<tr><td>F1 constructors</td><td>${howScored(cat('f1-teams'))}</td><td class="r"><b>110</b></td></tr>
-<tr><td>NASCAR top 16</td><td>${howScored(cat('nascar'))}</td><td class="r"><b>112</b></td></tr>
-<tr><td colspan="2"><b>Everything right</b></td><td class="r"><b>${total}</b></td></tr></tbody></table></div>
+<section id="points"><div class="sec-head"><h2>Points follow the odds</h2></div><p>The less likely your pick, the more it pays. Points are 10 divided by the chance that Kalshi and Polymarket, two prediction markets, give it. The least is ${P.min} and the most is ${P.max}.</p>
+<div class="scroll" style="margin:14px 0"><table><thead><tr><th>Chance</th>${[0.5, 0.33, 0.25, 0.15, 0.1].map((x) => `<th class="r">${Math.round(x * 100)}%${x === 0.1 ? ' or less' : ''}</th>`).join('')}</tr></thead><tbody><tr><td>Points</td>${[0.5, 0.33, 0.25, 0.15, 0.1].map((x) => `<td class="r"><b>${oddsPoints(x, P)}</b></td>`).join('')}</tr></tbody></table></div>
+<p>Odds are checked every two hours. When a prediction closes, its points are final and the same for everyone, so picking early or late makes no difference.</p></section>
+<section><div class="sec-head"><h2>What each kind of pick pays</h2></div><div class="scroll"><table><tbody>
+<tr><td><b>Winner picks</b></td><td>By the odds. If neither site has a market for it, a flat ${P.winner}.</td></tr>
+<tr><td><b>F1 drivers</b></td><td>The champion pays by the odds. Every other place: ${P.exact} if exact, ${P.one} if one place off, ${P.two} if two places off.</td></tr>
+<tr><td><b>F1 constructors</b></td><td>The champion pays by the odds. Every other place: ${P.exact * 2} if exact, ${P.one * 2} if one place off, ${P.two * 2} if two places off.</td></tr>
+<tr><td><b>NASCAR top 16</b></td><td>The same as F1 drivers, plus ${P.inTop16} for every driver who makes the top 16.</td></tr></tbody></table></div>
 <p class="soft" style="margin-top:12px">While a championship is running, you see the points you would have if it ended today. They are locked in when the season ends.</p></section>
+<section><div class="sec-head"><h2>Odds right now</h2></div>${pointsNow()}</section>
 <section><div class="sec-head"><h2>When each prediction closes</h2></div><div class="scroll"><table><thead><tr><th>Prediction</th><th>Closes, your time</th><th>What counts</th></tr></thead><tbody>${byClosing().map((c) => `<tr><td><a href="#/pick/${c.id}">${esc(c.short)}</a></td><td>${when(c.lockAt)}</td><td>${esc(c.counts[0].toUpperCase() + c.counts.slice(1))}</td></tr>`).join('')}</tbody></table></div></section>
 <section><div class="sec-head"><h2>Emails</h2></div><p>You get a reminder before a pick you have missed closes, a copy of your pick when it locks, your score when a result is confirmed, and a short round-up on Mondays when something has changed. Turn any of them off under your name at the top.</p></section>
 <section><div class="sec-head"><h2>When a result counts</h2></div><p>A race winner counts once the result has stayed the same for 12 hours, so a late penalty does not catch us out. Championship tables count after 3 hours.</p></section>
@@ -362,12 +388,33 @@ function render(keepPlace) {
   const nav = { '': 'home', picks: 'picks', pick: 'picks', standings: 'standings', player: 'standings', results: 'results' }[view];
   document.querySelectorAll('[data-nav]').forEach((a) => (a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   $('#who').textContent = state.me ? state.me.name : 'Join';
-  $('#notice').innerHTML = example ? '<div class="notice"><p>This is an example: made-up friends, scored on the real 2026 results. <a href="./">Go to the 2027 league</a></p></div>'
+  $('#notice').innerHTML = example ? '<div class="notice"><p>This is an example: made-up friends and made-up odds, scored on the real 2026 results. <a href="./">Go to the 2027 league</a></p></div>'
     : connected ? '' : '<div class="notice"><p>Try it out: sign-ups are not switched on yet, so picks stay on this device for now.</p></div>';
   document.title = `${$('h1', main)?.textContent || 'Home'} | Podium Picks 2027`;
   if (!keepPlace && lastHash !== null && lastHash !== location.hash && !args[1]) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
   lastHash = location.hash;
 }
+
+/* ---------- Light and dark ---------- */
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (document.documentElement.dataset.theme || (dark.matches ? 'dark' : 'light')) === 'dark';
+function paintTheme() {
+  const b = $('#theme'), d = isDark();
+  b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
+  b.title = b.getAttribute('aria-label');
+  b.innerHTML = d ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>';
+  $('meta[name=theme-color]').content = d ? '#0A2F86' : '#0A46C7';
+}
+function switchTheme() {
+  const next = isDark() ? 'light' : 'dark';
+  // Choosing what the device already uses means "follow the device" again.
+  const same = (next === 'dark') === dark.matches;
+  if (same) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
+  try { if (same) localStorage.removeItem('podium-theme'); else localStorage.setItem('podium-theme', next); } catch { /* It lasts until the page is closed. */ }
+  paintTheme();
+}
+dark.addEventListener('change', paintTheme);
+paintTheme();
 
 let toastTimer;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 4200); }
@@ -380,7 +427,7 @@ async function invite() {
 }
 
 const ACTIONS = {
-  invite, join: () => join(), close: () => $('#dialog').close(), restart: (el) => { const box = el.closest('[data-inline]'); if (box) box.innerHTML = joinForm(); else join(); },
+  invite, theme: switchTheme, join: () => join(), close: () => $('#dialog').close(), restart: (el) => { const box = el.closest('[data-inline]'); if (box) box.innerHTML = joinForm(); else join(); },
   retry: async () => { await refresh(); render(true); },
   fill: () => { const c = cat(draft.id); change(c, [...draft.pick, ...c.options.filter((id) => !draft.pick.includes(id))].slice(0, c.size)); },
   signout: async () => { await signOut(); toast('Signed out.'); location.hash = '#/'; render(); },

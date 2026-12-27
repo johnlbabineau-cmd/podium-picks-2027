@@ -6,7 +6,10 @@
   "exact": 5,
   "one": 3,
   "two": 1,
-  "inTop16": 2
+  "inTop16": 2,
+  "perChance": 10,
+  "min": 10,
+  "max": 100
  },
  "categories": [
   {
@@ -37,7 +40,13 @@
    "car": "rally",
    "endAt": "2027-11-28T15:00:00Z",
    "season": true,
-   "counts": "the manufacturers' (constructors') title"
+   "counts": "the manufacturers' (constructors') title",
+   "market": {
+    "polymarket": {
+     "tags": ["wrc", "motorsports", "auto-racing"],
+     "title": "(World Rally|WRC).*(Manufacturer|Constructor)"
+    }
+   }
   },
   {
    "id": "daytona24",
@@ -63,7 +72,27 @@
    },
    "car": "proto",
    "endAt": "2027-01-31T18:45:00Z",
-   "counts": "the overall winner"
+   "counts": "the overall winner",
+   "market": {
+    "kalshi": [
+     {
+      "series": "KXDAYTONA24H",
+      "title": "GTP|overall"
+     },
+     {
+      "series": "KXDAYTONA24",
+      "title": "daytona"
+     }
+    ],
+    "polymarket": {
+     "tags": ["motorsports", "auto-racing", "racing"],
+     "title": "(Rolex 24|Daytona 24|24 Hours of Daytona)",
+     "not": "LMP2|GTD"
+    },
+    "aliases": {
+     "jdc miller": "porsche"
+    }
+   }
   },
   {
    "id": "imsa",
@@ -91,7 +120,13 @@
    "car": "proto",
    "endAt": "2027-10-10T03:00:00Z",
    "season": true,
-   "counts": "the GTP manufacturers' title"
+   "counts": "the GTP manufacturers' title",
+   "market": {
+    "polymarket": {
+     "tags": ["motorsports", "auto-racing"],
+     "title": "IMSA.*(Manufacturer|GTP).*Champion"
+    }
+   }
   },
   {
    "id": "nascar",
@@ -113,7 +148,18 @@
    "size": 16,
    "endAt": "2027-11-15T00:00:00Z",
    "season": true,
-   "counts": "the final drivers' standings"
+   "counts": "the final drivers' standings",
+   "market": {
+    "kalshi": [
+     {
+      "series": "KXNASCARCUP"
+     }
+    ],
+    "polymarket": {
+     "tags": ["nascar"],
+     "title": "NASCAR Cup Series.*Champion"
+    }
+   }
   },
   {
    "id": "daytona500",
@@ -139,7 +185,28 @@
    },
    "car": "stock",
    "endAt": "2027-02-22T00:00:00Z",
-   "counts": "the winning car's brand"
+   "counts": "the winning car's brand",
+   "market": {
+    "kalshi": [
+     {
+      "series": "KXNASCARTOPMANU",
+      "title": "Daytona 500"
+     },
+     {
+      "series": "KXNASCARRACE",
+      "title": "Daytona 500"
+     }
+    ],
+    "polymarket": {
+     "tags": ["nascar"],
+     "title": "Daytona 500:? Winner"
+    },
+    "aliases": {
+     "Jimmie Johnson": "toyota",
+     "Keselowski": "ford",
+     "Bilicki": "ford"
+    }
+   }
   },
   {
    "id": "supercars",
@@ -166,7 +233,13 @@
    "car": "tourer",
    "endAt": "2027-11-28T09:00:00Z",
    "season": true,
-   "counts": "the constructors' standings"
+   "counts": "the constructors' standings",
+   "market": {
+    "polymarket": {
+     "tags": ["motorsports", "auto-racing"],
+     "title": "Supercars.*(Constructor|Manufacturer)"
+    }
+   }
   },
   {
    "id": "f1-drivers",
@@ -186,7 +259,18 @@
    "options": ["kimi-antonelli", "max-verstappen", "george-russell", "lando-norris", "lewis-hamilton", "charles-leclerc", "oscar-piastri", "isack-hadjar", "liam-lawson", "pierre-gasly", "arvid-lindblad", "franco-colapinto", "oliver-bearman", "gabriel-bortoleto", "nico-hulkenberg", "carlos-sainz", "fernando-alonso", "alexander-albon", "lance-stroll", "valtteri-bottas", "sergio-perez", "rafael-camara"],
    "endAt": "2027-12-12T16:00:00Z",
    "season": true,
-   "counts": "the final drivers' standings"
+   "counts": "the final drivers' standings",
+   "market": {
+    "kalshi": [
+     {
+      "series": "KXF1"
+     }
+    ],
+    "polymarket": {
+     "tags": ["formula1"],
+     "title": "F1 Drivers.? Champion(ship)?( \\(?2027\\)?)?$|2027.*F1 Drivers.? Champion"
+    }
+   }
   },
   {
    "id": "f1-teams",
@@ -207,7 +291,18 @@
    "double": true,
    "endAt": "2027-12-12T16:00:00Z",
    "season": true,
-   "counts": "the final constructors' standings"
+   "counts": "the final constructors' standings",
+   "market": {
+    "kalshi": [
+     {
+      "series": "KXF1CONSTRUCTORS"
+     }
+    ],
+    "polymarket": {
+     "tags": ["formula1"],
+     "title": "F1 Constructors.? Champion(ship)?( \\(?2027\\)?)?$|2027.*F1 Constructors.? Champion"
+    }
+   }
   },
   {
    "id": "wec",
@@ -239,7 +334,13 @@
    "car": "proto",
    "endAt": "2027-11-06T20:00:00Z",
    "season": true,
-   "counts": "the Hypercar manufacturers' title"
+   "counts": "the Hypercar manufacturers' title",
+   "market": {
+    "polymarket": {
+     "tags": ["motorsports", "auto-racing", "le-mans"],
+     "title": "(World Endurance|WEC).*Manufacturer"
+    }
+   }
   },
   {
    "id": "nurburgring24",
@@ -259,7 +360,13 @@
    "options": ["mercedes", "porsche", "bmw", "audi", "ferrari", "aston-martin", "lamborghini", "mclaren", "ford", "toyota", "other"],
    "car": "gt",
    "endAt": "2027-05-30T13:15:00Z",
-   "counts": "the overall winner"
+   "counts": "the overall winner",
+   "market": {
+    "polymarket": {
+     "tags": ["motorsports", "auto-racing"],
+     "title": "N.rburgring.*Winner"
+    }
+   }
   },
   {
    "id": "indy500",
@@ -279,7 +386,23 @@
    },
    "options": ["felix-rosenqvist", "alex-palou", "david-malukas", "pato-oward", "kyle-kirkwood", "josef-newgarden", "scott-mclaughlin", "scott-dixon", "christian-lundgaard", "will-power", "marcus-ericsson", "alexander-rossi", "christian-rasmussen", "marcus-armstrong", "mick-schumacher", "colton-herta", "takuma-sato", "conor-daly", "ryan-hunter-reay", "graham-rahal", "louis-foster", "kyffin-simpson", "rinus-veekay", "nolan-siegel", "dennis-hauger", "josh-pierson", "alex-dunne", "nikita-johnson", "other-driver"],
    "endAt": "2027-05-30T20:30:00Z",
-   "counts": "the race winner"
+   "counts": "the race winner",
+   "market": {
+    "kalshi": [
+     {
+      "series": "KXINDYCARRACE",
+      "title": "(Indianapolis|Indy) 500"
+     },
+     {
+      "series": "KXINDY500",
+      "title": "winner"
+     }
+    ],
+    "polymarket": {
+     "tags": ["indycar", "indy-500"],
+     "title": "(Indianapolis|Indy) 500:? Winner"
+    }
+   }
   },
   {
    "id": "monaco",
@@ -299,7 +422,19 @@
    },
    "options": ["kimi-antonelli", "max-verstappen", "george-russell", "lando-norris", "lewis-hamilton", "charles-leclerc", "oscar-piastri", "isack-hadjar", "liam-lawson", "pierre-gasly", "arvid-lindblad", "franco-colapinto", "oliver-bearman", "gabriel-bortoleto", "nico-hulkenberg", "carlos-sainz", "fernando-alonso", "alexander-albon", "lance-stroll", "valtteri-bottas", "sergio-perez", "rafael-camara", "other-driver"],
    "endAt": "2027-06-06T15:30:00Z",
-   "counts": "the winner of Sunday’s Grand Prix, not the sprint"
+   "counts": "the winner of Sunday’s Grand Prix, not the sprint",
+   "market": {
+    "kalshi": [
+     {
+      "series": "KXF1RACE",
+      "title": "Monaco"
+     }
+    ],
+    "polymarket": {
+     "tags": ["formula1"],
+     "title": "Monaco Grand Prix:? (Driver )?Winner"
+    }
+   }
   },
   {
    "id": "lemans24",
@@ -329,7 +464,22 @@
    },
    "car": "proto",
    "endAt": "2027-06-13T14:10:00Z",
-   "counts": "the overall winner"
+   "counts": "the overall winner",
+   "market": {
+    "kalshi": [
+     {
+      "series": "KXLEMANS24H",
+      "title": "overall"
+     }
+    ],
+    "polymarket": {
+     "tags": ["le-mans"],
+     "title": "Le Mans:? Winner"
+    },
+    "aliases": {
+     "83 AF Corse": "ferrari"
+    }
+   }
   },
   {
    "id": "spa24",
@@ -349,7 +499,13 @@
    "options": ["porsche", "mercedes", "bmw", "ferrari", "aston-martin", "mclaren", "audi", "lamborghini", "ford", "chevrolet", "toyota", "other"],
    "car": "gt",
    "endAt": "2027-06-27T14:45:00Z",
-   "counts": "the overall winner"
+   "counts": "the overall winner",
+   "market": {
+    "polymarket": {
+     "tags": ["motorsports", "auto-racing"],
+     "title": "(Spa 24|24 Hours of Spa).*Winner"
+    }
+   }
   },
   {
    "id": "bathurst",
@@ -374,7 +530,13 @@
    },
    "car": "tourer",
    "endAt": "2027-10-10T07:30:00Z",
-   "counts": "the winning car's brand"
+   "counts": "the winning car's brand",
+   "market": {
+    "polymarket": {
+     "tags": ["motorsports", "auto-racing"],
+     "title": "Bathurst.*Winner"
+    }
+   }
   }
  ],
  "drivers": {

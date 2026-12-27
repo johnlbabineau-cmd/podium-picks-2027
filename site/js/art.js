@@ -69,5 +69,5 @@ export function flag(kind) {
   const fill = { green: '#0B8F4D', yellow: '#FFD400', red: '#D3202B', done: '#fff', checking: '#fff' }[kind] || '#fff';
   const checks = kind === 'done' ? '<path d="M5 3h3.500v3H5ZM12 3.200h3.500v3H12ZM8.500 6.200H12v3H8.500ZM15.500 5.800H19v3h-3.500ZM5 9h3.500v3H5ZM12 9.200h3.500v3H12Z" fill="#0E1B33"/>' : '';
   const dash = kind === 'checking' ? ' stroke-dasharray="2 1.500"' : '';
-  return `<svg class="flag" viewBox="0 0 20 20" aria-hidden="true"><path d="${CLOTH}" fill="${fill}"/>${checks}<path d="${CLOTH}" fill="none" stroke="#0E1B33"${dash} stroke-width="1"/><path d="M4 2v16.500" stroke="#0E1B33" stroke-width="1.800" stroke-linecap="round"/></svg>`;
+  return `<svg class="flag" viewBox="0 0 20 20" aria-hidden="true"><path d="${CLOTH}" fill="${fill}"/>${checks}<path d="${CLOTH}" fill="none" stroke="currentColor"${dash} stroke-width="1"/><path d="M4 2v16.500" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>`;
 }
