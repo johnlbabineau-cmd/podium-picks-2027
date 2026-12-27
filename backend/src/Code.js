@@ -36,7 +36,6 @@ function sheet(name) {
   if (!s) {
     s = ss.insertSheet(name);
     var head = COLUMNS[name].concat(name === 'Picks' ? BUNDLED_SEASON.categories.map(function (c) { return c.id; }) : []);
-    s.getRange(1, 1, s.getMaxRows(), head.length).setNumberFormat('@'); // Plain text, so a name is never read as a date.
     s.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
     s.setFrozenRows(1);
   }
@@ -53,20 +52,24 @@ function readAll(name) {
   }).filter(function (r) { return r.id || r.key; });
 }
 
+// Saved as plain text, so Google never turns a name like "May 5" into a date.
+function writeRow(s, row, values) {
+  s.getRange(row, 1, 1, values.length).setNumberFormat('@').setValues([values.map(String)]);
+}
+
 function addRow(name, obj) {
   var s = sheet(name);
-  var head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0];
-  s.appendRow(head.map(function (h) { return obj[h] === undefined ? '' : obj[h]; }));
+  var head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(String);
+  writeRow(s, s.getLastRow() + 1, head.map(function (h) { return obj[h] === undefined ? '' : obj[h]; }));
 }
 
 function setCells(name, row, obj) {
   var s = sheet(name);
   var head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(String);
-  Object.keys(obj).forEach(function (k) {
-    var c = head.indexOf(k);
-    if (c < 0) { c = head.length; head.push(k); s.getRange(1, c + 1).setValue(k); }
-    s.getRange(row, c + 1).setValue(obj[k]);
-  });
+  var extra = Object.keys(obj).filter(function (k) { return head.indexOf(k) < 0; });
+  if (extra.length) { head = head.concat(extra); writeRow(s, 1, head); }
+  var now = s.getRange(row, 1, 1, head.length).getValues()[0];
+  writeRow(s, row, head.map(function (h, i) { return obj[h] === undefined ? now[i] : obj[h]; }));
 }
 
 function picksOf(row, season) {

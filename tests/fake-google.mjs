@@ -14,18 +14,23 @@ export function fakeGoogle({ now = Date.now(), quota = 100, results = { cats: {}
   }
   const makeSheet = (name) => {
     const rows = [];
+    // Like the real thing: unless a cell is set to plain text, "May 5" becomes a date.
+    const plain = new Set();
+    const guess = (v) => (typeof v === 'string' && (/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}$/.test(v) || /^\d{1,2}-\d{1,2}$/.test(v)) ? new Date(2026, 4, 5) : v);
     const api = {
+      getLastRow: () => rows.length,
       getLastColumn: () => Math.max(1, ...rows.map((r) => r.length)),
       getMaxRows: () => 1000,
       setFrozenRows() {},
       getDataRange: () => ({ getValues: () => { const w = api.getLastColumn(); return rows.map((r) => Array.from({ length: w }, (_, i) => r[i] ?? '')); } }),
-      appendRow: (r) => { rows.push([...r]); },
+      appendRow: (r) => { rows.push(r.map(guess)); },
       deleteRow: (n) => { rows.splice(n - 1, 1); },
       getRange: (r, c, h = 1, w = 1) => {
         const range = {
           getValues: () => Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => rows[r - 1 + y]?.[c - 1 + x] ?? '')),
-          setValues: (v) => { v.forEach((line, y) => { rows[r - 1 + y] ??= []; line.forEach((x, i) => { rows[r - 1 + y][c - 1 + i] = x; }); }); return range; },
-          setValue: (v) => range.setValues([[v]]), setFontWeight: () => range, setNumberFormat: () => range,
+          setValues: (v) => { v.forEach((line, y) => { rows[r - 1 + y] ??= []; line.forEach((x, i) => { rows[r - 1 + y][c - 1 + i] = plain.has(`${r + y},${c + i}`) ? x : guess(x); }); }); return range; },
+          setValue: (v) => range.setValues([[v]]), setFontWeight: () => range,
+          setNumberFormat: (f) => { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (f === '@') plain.add(`${r + y},${c + x}`); return range; },
         };
         return range;
       },

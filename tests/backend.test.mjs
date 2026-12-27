@@ -110,3 +110,9 @@ test('keeps working when the website cannot be reached', () => {
 test('running set-up twice keeps one timer and the data', () => {
   const g = start(); g.join('Ann', 'ann@x.com'); g.setup(); assert.equal(g.state.triggers.length, 1); assert.equal(g.get().players.length, 1);
 });
+test('names that look like dates stay as typed', () => {
+  const g = start(); const a = g.join('May 5', 'may@x.com'); g.call({ a: 'save', token: a.token, picks: { wrc: 'ford' } });
+  assert.equal(g.get().players[0].name, 'May 5');
+  g.call({ a: 'settings', token: a.token, name: '10-12', weekly: false }); const m = g.call({ a: 'me', token: a.token });
+  assert.equal(m.me.name, '10-12'); assert.equal(m.me.weekly, false); assert.equal(m.picks.wrc, 'ford'); assert.equal(g.get().players[0].name, '10-12');
+});
