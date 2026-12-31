@@ -2,11 +2,11 @@
  "cats": {
   "nascar": {
    "chances": {
-    "kyle-larson": 0.166,
-    "christopher-bell": 0.123,
-    "denny-hamlin": 0.109,
-    "ryan-blaney": 0.147,
-    "tyler-reddick": 0.043,
+    "kyle-larson": 0.165,
+    "christopher-bell": 0.127,
+    "denny-hamlin": 0.108,
+    "ryan-blaney": 0.146,
+    "tyler-reddick": 0.042,
     "chase-briscoe": 0.071,
     "joey-logano": 0.024,
     "william-byron": 0.052,
@@ -42,16 +42,16 @@
    "from": [
     "Kalshi"
    ],
-   "at": "2026-12-30T02:58:34.497Z"
+   "at": "2026-12-31T05:03:33.160Z"
   },
   "f1-drivers": {
    "chances": {
-    "kimi-antonelli": 0.238,
-    "max-verstappen": 0.367,
-    "george-russell": 0.071,
-    "lando-norris": 0.067,
-    "lewis-hamilton": 0.071,
-    "charles-leclerc": 0.052,
+    "kimi-antonelli": 0.244,
+    "max-verstappen": 0.364,
+    "george-russell": 0.072,
+    "lando-norris": 0.062,
+    "lewis-hamilton": 0.072,
+    "charles-leclerc": 0.053,
     "oscar-piastri": 0.043,
     "isack-hadjar": 0.024,
     "liam-lawson": 0.005,
@@ -72,7 +72,7 @@
    "from": [
     "Kalshi"
    ],
-   "at": "2026-12-31T01:06:39.539Z"
+   "at": "2026-12-31T05:03:33.160Z"
   },
   "f1-teams": {
    "chances": {
