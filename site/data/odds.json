@@ -76,10 +76,10 @@
   },
   "f1-teams": {
    "chances": {
-    "mercedes": 0.362,
-    "ferrari": 0.14,
-    "red-bull": 0.333,
-    "mclaren": 0.13,
+    "mercedes": 0.374,
+    "ferrari": 0.123,
+    "red-bull": 0.34,
+    "mclaren": 0.128,
     "racing-bulls": 0.005,
     "alpine": 0.005,
     "haas": 0.005,
@@ -91,7 +91,7 @@
    "from": [
     "Kalshi"
    ],
-   "at": "2026-12-30T14:59:03.975Z"
+   "at": "2026-12-31T08:57:15.098Z"
   },
   "wrc": {
    "chances": {
