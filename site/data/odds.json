@@ -46,12 +46,12 @@
   },
   "f1-drivers": {
    "chances": {
-    "kimi-antonelli": 0.241,
-    "max-verstappen": 0.366,
-    "george-russell": 0.074,
-    "lando-norris": 0.065,
+    "kimi-antonelli": 0.243,
+    "max-verstappen": 0.367,
+    "george-russell": 0.069,
+    "lando-norris": 0.069,
     "lewis-hamilton": 0.069,
-    "charles-leclerc": 0.051,
+    "charles-leclerc": 0.05,
     "oscar-piastri": 0.046,
     "isack-hadjar": 0.023,
     "liam-lawson": 0.005,
@@ -72,7 +72,7 @@
    "from": [
     "Kalshi"
    ],
-   "at": "2027-01-01T13:01:56.833Z"
+   "at": "2027-01-01T22:44:31.634Z"
   },
   "f1-teams": {
    "chances": {
