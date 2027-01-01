@@ -47,13 +47,13 @@
   "f1-drivers": {
    "chances": {
     "kimi-antonelli": 0.243,
-    "max-verstappen": 0.367,
-    "george-russell": 0.081,
-    "lando-norris": 0.052,
-    "lewis-hamilton": 0.071,
-    "charles-leclerc": 0.052,
-    "oscar-piastri": 0.043,
-    "isack-hadjar": 0.024,
+    "max-verstappen": 0.369,
+    "george-russell": 0.079,
+    "lando-norris": 0.051,
+    "lewis-hamilton": 0.07,
+    "charles-leclerc": 0.051,
+    "oscar-piastri": 0.047,
+    "isack-hadjar": 0.023,
     "liam-lawson": 0.005,
     "pierre-gasly": 0.005,
     "arvid-lindblad": 0.005,
@@ -72,14 +72,14 @@
    "from": [
     "Kalshi"
    ],
-   "at": "2026-12-31T20:50:02.614Z"
+   "at": "2027-01-01T07:22:39.144Z"
   },
   "f1-teams": {
    "chances": {
-    "mercedes": 0.373,
-    "ferrari": 0.114,
-    "red-bull": 0.348,
-    "mclaren": 0.129,
+    "mercedes": 0.369,
+    "ferrari": 0.143,
+    "red-bull": 0.33,
+    "mclaren": 0.123,
     "racing-bulls": 0.005,
     "alpine": 0.005,
     "haas": 0.005,
@@ -91,7 +91,7 @@
    "from": [
     "Kalshi"
    ],
-   "at": "2027-01-01T05:08:02.685Z"
+   "at": "2027-01-01T07:22:39.144Z"
   },
   "wrc": {
    "chances": {
